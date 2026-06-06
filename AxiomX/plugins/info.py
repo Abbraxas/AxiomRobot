@@ -364,7 +364,7 @@ async def UserInfo(update, context):
     
     text += (
         f"<b>❖ 𝐏‌єꝛϻᴧηєηᴛ 𝐋‌ɪηᴋ:</b> <a href='tg://user?id={user.id}'>Click Here</a>\n"
-        "<b>━━━━━━━━━━━━━━━━</b>\n"
+        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•</b>\n"
         "<b>👁 𝐓‌ʜᴧηᴋ 𝐘‌συ ғσꝛ 𝐔‌sɪηɢ 𝐎‌υꝛ 𝐓‌σσʟ ✅</b>"
     )
 
