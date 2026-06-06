@@ -35,6 +35,8 @@ REPLICATE_API_TOKEN = getenv('REPLICATE_API_TOKEN')
 
 # Get this value from @MissRose_Bot on Telegram by /id
 AXIOM_OWNER_ID = int(getenv("AXIOM_OWNER_ID", "0"))
+#put ur music bot id number
+MUSIC_UID = int(getenv("MUSIC_UID", "0"))
 # Chat id of a group for logging bot's activities
 LOG_GROUP_ID = int(getenv("LOG_GROUP_ID", "0"))
 
