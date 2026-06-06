@@ -43,10 +43,10 @@ def convert_markdown_for_pyrogram(text: str) -> str:
 
 def safe_markdown_text(text) -> str:
     if not text:
-        return "No help available for this module."
+        return "𝐍𝐨 ʜєʟᴘ ᴧᴠᴧɪʟᴧʙʟє ғσꝛ ᴛʜɪs ϻσᴅυʟє."
     text = str(text).strip()
     if not text:
-        return "No help available for this module."
+        return "𝐍𝐨 ʜєʟᴘ ᴧᴠᴧɪʟᴧʙʟє ғσꝛ ᴛʜɪs ϻσᴅυʟє."
     text = html.unescape(text)
     text = _ZERO_WIDTH_PATTERN.sub('', text)
     text = _CODE_BLOCK_PATTERN.sub(r'```\n\1\n```', text)
@@ -251,15 +251,15 @@ async def module_help_callback(client, query):
         
     elif len(data) == 3:
         module_key = data[1]
-        await query.answer(f"Here is the help for {module_key}")
+        await query.answer(f"𝐇єꝛє ɪs ᴛʜє ʜєʟᴘ ғσꝛ {module_key}")
         await asyncio.sleep(0.1)
         
-        help_text = MODULE.get(module_key, "No help found for this module.")
+        help_text = MODULE.get(module_key, "𝐍𝐨 ʜєʟᴘ ғσυηᴅ ғσꝛ ᴛʜɪs ϻσᴅυʟє.")
         try:
             clean_help_text = safe_markdown_text(help_text)
             clean_module_name_display = clean_module_name(module_key)
             text = (
-                f"**⚡ Help for the module**: **{clean_module_name_display.upper()}**\n\n"
+                f"**⚡ 𝐇єʟᴘ ғσꝛ ᴛʜє ϻσᴅυʟє**: **{clean_module_name_display.upper()}**\n\n"
                 f"{clean_help_text}"
             )
             buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
@@ -280,13 +280,13 @@ async def module_help_callback(client, query):
         except Exception as e:
             print(f"Error in module help for {module_key}: {e}")
             try:
-                fallback_text = f"**Help for module: {module_key.upper()}**\n\n{str(help_text)}"
+                fallback_text = f"**𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key.upper()}**\n\n{str(help_text)}"
                 fallback_text = html.escape(fallback_text)
                 buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
                 await query.edit_message_caption(caption=fallback_text, reply_markup=ptypes.InlineKeyboardMarkup(buttons))
             except Exception as fallback_error:
                 print(f"Fallback error for {module_key}: {fallback_error}")
-                plain_text = f"Help for module: {module_key}\n\n{str(help_text)[:500]}"
+                plain_text = f"𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key}\n\n{str(help_text)[:500]}"
                 if len(str(help_text)) > 500:
                     plain_text += "..."
                 buttons = [[ptypes.InlineKeyboardButton(font("Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
@@ -316,7 +316,7 @@ async def back_to_start_callback(client, query):
     
     buttons = [
         [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.SUCCESS)],
-        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), url=f'https://t.me/vcXmnvbot?start=help', style=ButtonStyle.PRIMARY),
+        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), user_id=config.MUSIC_UID, style=ButtonStyle.PRIMARY),
          ptypes.InlineKeyboardButton(font('⚙ 𝐇‌єʟᴘ ⚙'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)],
          [ptypes.InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.PRIMARY),
          ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏︎'), url=support_url, style=ButtonStyle.PRIMARY)],
