@@ -3,11 +3,11 @@ import time
 import html
 import re
 from functools import lru_cache
-from AloneX import SUPPORT_CHAT, UPDATE_CHANNEL, BOT_NAME
-from AloneX.helpers.pyro_utils import gen_link
-from AloneX import font, MODULE, HELP_CMD_IMG, HELP_MODULE_IMG, pbot
-from AloneX.plugins.base import SE
-from AloneX.helpers.misc import help_button, help_keyboard_data, get_help_button
+from AxiomX import SUPPORT_CHAT, UPDATE_CHANNEL, BOT_NAME
+from AxiomX.helpers.pyro_utils import gen_link
+from AxiomX import font, MODULE, HELP_CMD_IMG, HELP_MODULE_IMG, pbot
+from AxiomX.plugins.base import SE
+from AxiomX.helpers.misc import help_button, help_keyboard_data, get_help_button
 from pyrogram.enums import ButtonStyle
 from pyrogram import filters as pfilters, types as ptypes
 import config
@@ -43,10 +43,10 @@ def convert_markdown_for_pyrogram(text: str) -> str:
 
 def safe_markdown_text(text) -> str:
     if not text:
-        return "𝐍𝐨 ʜєʟᴘ ᴧᴠᴧɪʟᴧʙʟє ғσꝛ ᴛʜɪs ϻσᴅυʟє."
+        return "No help available for this module."
     text = str(text).strip()
     if not text:
-        return "𝐍𝐨 ʜєʟᴘ ᴧᴠᴧɪʟᴧʙʟє ғσꝛ ᴛʜɪs ϻσᴅυʟє."
+        return "No help available for this module."
     text = html.unescape(text)
     text = _ZERO_WIDTH_PATTERN.sub('', text)
     text = _CODE_BLOCK_PATTERN.sub(r'```\n\1\n```', text)
@@ -228,16 +228,16 @@ async def module_help_callback(client, query):
         current_page_buttons.append(pagination_buttons)
         current_page_buttons.append([ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"back_{user.id}", style=ButtonStyle.PRIMARY)])
         
-        mention = f'<a href="tg://user?id={user.id}">{html.escape(user.first_name)}</a>'
+        mention = f"[{user.first_name}](tg://user?id={user.id})"
         caption = (
-            f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
-            f"<blockquote><b>𝐇‌ɪɪ  {mention}!\n\n"
-            f"𝐍‌єєᴅ ʜєʟᴘ σꝛ ᴡᴧηᴛ ᴛσ sυᴘᴘσꝛᴛ υs?\n\n"
-            f"- /support : ᴄσηηєᴄᴛ ᴡɪᴛʜ συꝛ sυᴘᴘσꝛᴛ.\n"
-            f"- /donate : ғσꝛ ɪηғσꝛᴍᴧᴛɪση ᴧʙσυᴛ ᴅσηᴧᴛɪσηs!\n"
-            f"- /privacy : ʟєᴧꝛη ʜσᴡ ᴡє ᴘꝛσᴛєᴄᴛ ʏσυꝛ ᴘꝛɪᴠᴧᴄʏ.\n"
-            f"- ɪη ᴧ ɢꝛσυᴘ: ɢєᴛ ʏσυꝛ ɢꝛσυᴘ sєᴛᴛɪηɢs.</b></blockquote>\n"
-            f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•"
+            f"━━━━━━━━━━━━━━━━━━━\n"
+            f"<blockquote><b>Hɪɪ {mention}!\n\n"
+            f"**Nᴇᴇᴅ ʜᴇʟᴘ ᴏʀ ᴡᴀɴᴛ ᴛᴏ sᴜᴘᴘᴏʀᴛ ᴜs?**\n\n"
+            f"- /support : ᴄᴏɴɴᴇᴄᴛ ᴡɪᴛʜ ᴏᴜʀ sᴜᴘᴘᴏʀᴛ.\n"
+            f"- /donate : ꜰᴏʀ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ ᴀʙᴏᴜᴛ ᴅᴏɴᴀᴛɪᴏɴꜱ!\n"
+            f"- /privacy : ʟᴇᴀʀɴ ʜᴏᴡ ᴡᴇ ᴘʀᴏᴛᴇᴄᴛ ʏᴏᴜʀ ᴘʀɪᴠᴀᴄʏ.\n"
+            f"- ɪɴ ᴀ ɢʀᴏᴜᴘ: ɢᴇᴛ ʏᴏᴜʀ ɢʀᴏᴜᴘ ꜱᴇᴛᴛɪɴɢꜱ.</b></blockquote>\n"
+            f"━━━━━━━━━━━━━━━━━━━"
         )
         
         try:
@@ -248,20 +248,18 @@ async def module_help_callback(client, query):
         import random
         from AxiomX.plugins.base import _sp
         await _sp(cid=query.message.chat.id, p=config.HELP_CMD_IMG, c=caption, rm=ptypes.InlineKeyboardMarkup(current_page_buttons), eid=random.choice(SE))
-    except Exception as e:
-        print(f"[SP ERROR] {type(e).__name__}: {e}")
-    
+        
     elif len(data) == 3:
         module_key = data[1]
-        await query.answer(f"𝐇єꝛє ɪs ᴛʜє ʜєʟᴘ ғσꝛ {module_key}")
+        await query.answer(f"Here is the help for {module_key}")
         await asyncio.sleep(0.1)
         
-        help_text = MODULE.get(module_key, "𝐍𝐨 ʜєʟᴘ ғσυηᴅ ғσꝛ ᴛʜɪs ϻσᴅυʟє.")
+        help_text = MODULE.get(module_key, "No help found for this module.")
         try:
             clean_help_text = safe_markdown_text(help_text)
             clean_module_name_display = clean_module_name(module_key)
             text = (
-                f"**⚡️ 𝐇єʟᴘ ғσꝛ ᴛʜє ϻσᴅυʟє**: **{clean_module_name_display.upper()}**\n\n"
+                f"**⚡ Help for the module**: **{clean_module_name_display.upper()}**\n\n"
                 f"{clean_help_text}"
             )
             buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
@@ -275,21 +273,20 @@ async def module_help_callback(client, query):
                     chat_id=query.message.chat.id,
                     text=text,
                     reply_markup=ptypes.InlineKeyboardMarkup(buttons),
-                    disable_web_page_preview=True,
-                    parse_mode=enums.ParseMode.HTML
+                    disable_web_page_preview=True
                 )
             else:
-                await query.edit_message_caption(caption=text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode=enums.ParseMode.HTML)
+                await query.edit_message_caption(caption=text, reply_markup=ptypes.InlineKeyboardMarkup(buttons))
         except Exception as e:
             print(f"Error in module help for {module_key}: {e}")
             try:
-                fallback_text = f"**𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key.upper()}**\n\n{str(help_text)}"
+                fallback_text = f"**Help for module: {module_key.upper()}**\n\n{str(help_text)}"
                 fallback_text = html.escape(fallback_text)
                 buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
-                await query.edit_message_caption(caption=fallback_text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode=enums.ParseMode.HTML)
+                await query.edit_message_caption(caption=fallback_text, reply_markup=ptypes.InlineKeyboardMarkup(buttons))
             except Exception as fallback_error:
                 print(f"Fallback error for {module_key}: {fallback_error}")
-                plain_text = f"𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key}\n\n{str(help_text)[:500]}"
+                plain_text = f"Help for module: {module_key}\n\n{str(help_text)[:500]}"
                 if len(str(help_text)) > 500:
                     plain_text += "..."
                 buttons = [[ptypes.InlineKeyboardButton(font("Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
@@ -309,31 +306,30 @@ async def back_to_start_callback(client, query):
     await query.answer(font("Here is the start menu..."))
     
     user = query.from_user
-    mention = f'<a href="tg://user?id={user.id}">{html.escape(user.first_name)}</a>'
+    mention = f"[{user.first_name}](tg://user?id={user.id})"
     bot_info = await get_cached_bot_info(client)
-    bot_mention = f'<a href="tg://user?id={bot_info.id}">{html.escape(bot_info.first_name)}</a>'
+    bot_mention = f"[{bot_info.first_name}](tg://user?id={bot_info.id})"
     bot_username = bot_info.username
     
     support_url = SUPPORT_CHAT if SUPPORT_CHAT.startswith("http") else f'https://t.me/{SUPPORT_CHAT.lstrip("@")}'
     update_url = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f'https://t.me/{UPDATE_CHANNEL.lstrip("@")}'
     
     buttons = [
-        [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.SUCCESS)],
-        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), user_id=config.MUSIC_UID, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('⚙️ 𝐇‌єʟᴘ ⚙️'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY)],
-         [ptypes.InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)],
-        [ptypes.InlineKeyboardButton(font('σᴡηєꝛ ✧ ᴀxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.DANGER)]
+        [ptypes.InlineKeyboardButton(font('🎧 Music'), callback_data="settings_back_helper", style=ButtonStyle.SUCCESS),
+         ptypes.InlineKeyboardButton(font('⚙ Help ⚙'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY),
+         ptypes.InlineKeyboardButton(font('Update 💬'), url=update_url, style=ButtonStyle.SUCCESS)],
+        [ptypes.InlineKeyboardButton(font("📝 Switch Too Inline 📝"), switch_inline_query_current_chat="", style=ButtonStyle.DANGER)],
+        [ptypes.InlineKeyboardButton(font('➕ Add Me Else Your Group ➕'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.SUCCESS)]
+      #  [ptypes.InlineKeyboardButton(font('𓊈💥🔥𝔻eͥѵeͣlͫ𐍉קeℝ🔥💥𓊉'), user_id=config.ALONE_OWNER_ID, style=ButtonStyle.DANGER)]
     ]
     caption = (
-        f"<blockquote><b>⍣ 𝐇‌єʏᴧ {mention}\n"
-        f"𝐈‌'ϻ {bot_mention} 𝐀‌η 𝐀‌ᴅᴠᴧηᴄє 𝐀‌𝐈‌ 𝐈‌ηᴛєɢꝛᴧᴛєᴅ 𝐖‌ɪᴛʜ 𝐑‌σʙσᴛ, 𝐈‌'ʟʟ 𝐌‌ᴧηᴧɢє 𝐘‌συꝛ 𝐆‌ꝛσυᴘ 𝐄‌ᴧsɪʟʏ..</b></blockquote>\n"
-        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
-        f"<blockquote><b>➛ 70+ 𝐌‌υʟᴛɪᴘʟє 𝐅‌єᴧᴛυꝛєs 𝐖‌ɪᴛʜ 𝐀‌𝐈‌. \n"
-        f"➛ 𝐄‌ᴧsʏ 𝐓‌σ 𝐔‌sє, 𝐀‌ʟʟ 𝐈‌η 𝐎‌ηє 𝐁‌σᴛ.\n"
-        f"➛ 𝐒‌ᴧғєsᴛ 𝐆‌ꝛσυᴘ 𝐌‌ᴧηᴧɢєᴍєηᴛ 𝐁‌σᴛ.</b></blockquote>\n"
-        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
-        f"<blockquote><b>⍣ 𝐇‌ɪᴛ 𝐓‌ʜє /help 𝐁‌υᴛᴛση 𝐓‌σ 𝐊‌ησᴡ 𝐌‌ʏ 𝐀‌ʙɪʟɪᴛɪєs.</b></blockquote>"
+        f"<blockquote><b>**⍣ 𝖧𝖾𝗒𝖺 {mention} {bot_mention} 𝖨'𝗆 𝖠𝗇 𝖠𝖽𝗏𝖺𝗇𝖼𝖾 𝖠𝖨 𝖨𝗇𝗍𝖾𝗀𝗋𝖺𝗍𝖾𝖽 𝖶𝗂𝗍𝗁 𝖱𝗈𝖻𝗈𝗍, 𝖨'𝗅𝗅 𝖬𝖺𝗇𝖺𝗀𝖾 𝖸𝗈𝗎𝗋 𝖦𝗋𝗈𝗎𝗉 𝖤𝖺𝗌𝗂𝗅𝗒.**</b></blockquote>\n"
+        f"──────────────────────\n"
+        f"<blockquote><b>**➛ 70+ 𝖬𝗎𝗅𝗍𝗂𝗉𝗅𝖾 𝖥𝖾𝖺𝗍𝗎ʀ𝖾𝗌 𝖶𝗂𝗍𝗁 𝖠𝗂**\n"
+        f"**➛ E𝖺𝗌𝗒 𝖳𝗈 𝖴𝗌𝖾, 𝖠𝗅𝗅 𝖨𝗇 𝖮𝗇𝖾 𝖡𝗈𝗍**\n"
+        f"**➛ 𝖲𝖺𝖿𝖾𝗌𝗍 𝖦𝗋𝗈𝗎𝗉 𝖬𝖺𝗇𝖺𝗀𝖾𝗆𝖾𝗇𝗍 𝖡𝗈𝗍**</b></blockquote>\n"
+        f"──────────────────────\n"
+        f"<blockquote><b>**⍣ 𝖧𝗂𝗍 𝖳𝗁𝖾 /help 𝖡𝗎𝗍𝗍𝗈𝗇 𝖳𝗈 𝖪𝗇𝗈𝗐 𝖬𝗒 𝖠𝖻𝗂𝗅𝗂𝗍𝗂𝖾𝗌</b></blockquote>**"
     )
     
     try:
@@ -342,5 +338,5 @@ async def back_to_start_callback(client, query):
         pass
 
     import random
-    from AloneX.plugins.base import _sp
-    await _sp(cid=query.message.chat.id, p=config.PM_START_IMG, has_spoiler=True,c=caption, rm=ptypes.InlineKeyboardMarkup(buttons), eid=random.choice(SE))
+    from AxiomX.plugins.base import _sp
+    await _sp(cid=query.message.chat.id, p=config.PM_START_IMG, c=caption, rm=ptypes.InlineKeyboardMarkup(buttons), eid=random.choice(SE))
