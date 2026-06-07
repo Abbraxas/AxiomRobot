@@ -85,9 +85,60 @@ def _gbi(): return _bi
 def _gsb(uid):
     su = SUPPORT_CHAT if SUPPORT_CHAT.startswith("http") else f"https://t.me/{SUPPORT_CHAT.lstrip('@')}"
     uu = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f"https://t.me/{UPDATE_CHANNEL.lstrip('@')}"
-    au = f"https://t.me/{BOT_UN}?startgroup=true&admin=manage_chat+change_info+post_messages+edit_messages+delete_messages+invite_user"
-    return InlineKeyboardMarkup([[InlineKeyboardButton(font("🎧 Music"),  callback_data="settings_back_helper", style=ButtonStyle.SUCCESS), InlineKeyboardButton(font("⚙ Help ⚙"), callback_data=f"help_{uid}", style=ButtonStyle.PRIMARY), InlineKeyboardButton(font("Update 💬"), url=uu, style=ButtonStyle.SUCCESS)],[InlineKeyboardButton(font("📝 Switch Too Inline 📝"), switch_inline_query_current_chat="", style=ButtonStyle.DANGER)],[InlineKeyboardButton(font("➕ Add Me Else Your Group ➕"), url=au, style=ButtonStyle.SUCCESS)]])
-    
+
+    au = (
+        f"https://t.me/{BOT_UN}"
+        "?startgroup=true&admin=manage_chat+change_info+post_messages+"
+        "edit_messages+delete_messages+invite_user"
+    )
+
+    return InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton(
+                    font("＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋"),
+                    url=au,
+                    style=ButtonStyle.SUCCESS
+                )
+            ],
+
+            [
+                InlineKeyboardButton(
+                    font("🎧 𝐌‌υsɪᴄ"),
+                    user_id=config.MUSIC_UID,
+                    style=ButtonStyle.SUCCESS
+                ),
+                InlineKeyboardButton(
+                    font("⚙️ 𝐇‌єʟᴘ ⚙️"),
+                    callback_data=f"help_{uid}",
+                    style=ButtonStyle.PRIMARY
+                ),
+            ],
+
+            [
+                InlineKeyboardButton(
+                    font("𝐔‌ᴘᴅᴧᴛєs ⎘"),
+                    url=uu,
+                    style=ButtonStyle.SECONDARY
+                ),
+                InlineKeyboardButton(
+                    font("𝐒‌υᴘᴘσꝛᴛ ☏"),
+                    url=su,
+                    style=ButtonStyle.DANGER
+                ),
+            ],
+
+            [
+                InlineKeyboardButton(
+                    font("σᴡηєꝛ ✧ ᴀxɪσϻ"),
+                    user_id=config.AXIOM_UID,
+                    style=ButtonStyle.SUCCESS
+                )
+            ],
+        ]
+    )
+
+
 async def _sp(cid, p, c=None, rm=None, eid=None, rt=None):
     try:
         if isinstance(p, (list, tuple)): p = p[0] if p else None
@@ -394,7 +445,7 @@ async def _handle_start_private(message: Message):
         bi = _gbi()
         bm = f"[{bi.first_name}](tg://user?id={bi.id})" if bi else "I"
         b = _gsb(uid)
-        tx = f"<blockquote><b>⍣ 𝖧𝖾𝗒𝖺 {u.mention} {bm} 𝖨'𝗆 𝖠𝗇 𝖠𝖽𝗏𝖺𝗇𝖼𝖾 𝖠𝖨 𝖨𝗇𝗍𝖾𝗀𝗋𝖺𝗍𝖾𝖽 𝖱𝗈𝖻𝗈𝗍, 𝖨'𝗅𝗅 𝖬𝖺𝗇𝖺𝗀𝖾 𝖸𝗈𝗎𝗋 𝖦𝗋𝗈𝗎𝗉 𝖤𝖺𝗌𝗂𝗅𝗒.</b></blockquote>\n──────────────────────\n<blockquote><b>➛ 70+ 𝖬𝗎𝗅𝗍𝗂𝗉𝗅𝖾 𝖥𝖾𝖺𝗍𝗎𝗋𝖾𝗌 𝖶𝗂𝗍𝗁 𝖠𝗂\n➛ E𝖺𝗌𝗒 𝖳𝗈 𝖴𝗌𝖾, 𝖠𝗅𝗅 𝖨𝗇 𝖮𝗇𝖾 𝖡𝗈𝗍\n➛ 𝖲𝖺𝖿𝖾𝗌𝗍 𝖦𝗋𝗈𝗎𝗉 𝖬𝖺𝗇𝖺𝗀𝖾𝗆𝖾𝗇𝗍 𝖡𝗈𝗍</b></blockquote>\n──────────────────────\n<blockquote><b>⍣ 𝖧𝗂𝗍 𝖳𝗁𝖾 /help 𝖡𝗎𝗍𝗍𝗈𝗇 𝖳𝗈 𝖪𝗇𝗈𝗐 𝖬𝗒 𝖠𝖻𝗂𝗅𝗂𝗍𝗂𝖾𝗌</b></blockquote>"
+        tx = f"<blockquote><b>⍣ 𝐇‌єʏᴧ {u.mention} \n𝐈‌'ϻ {bm} 𝐀‌η 𝐀‌ᴅᴠᴧηᴄє 𝐀‌𝐈‌ 𝐈‌ηᴛєɢꝛᴧᴛєᴅ 𝐖‌ɪᴛʜ 𝐑‌σʙσᴛ, 𝐈‌'ʟʟ 𝐌‌ᴧηᴧɢє 𝐘‌συꝛ 𝐆‌ꝛσυᴘ 𝐄‌ᴧsɪʟʏ.</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>➛ 70+ 𝐌‌υʟᴛɪᴘʟє 𝐅‌єᴧᴛυꝛєs 𝐖‌ɪᴛʜ 𝐀‌𝐈‌. \n➛ 𝐄‌ᴧsʏ 𝐓‌σ 𝐔‌sє, 𝐀‌ʟʟ 𝐈‌η 𝐎‌ηє 𝐁‌σᴛ.\n➛ 𝐒‌ᴧғєsᴛ 𝐆‌ꝛσυᴘ 𝐌‌ᴧηᴧɢєᴍєηᴛ 𝐁‌σᴛ</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>⍣ 𝐇‌ɪᴛ 𝐓‌ʜє /help 𝐁‌υᴛᴛση 𝐓‌σ 𝐊‌ησᴡ 𝐌‌ʏ 𝐀‌ʙɪʟɪᴛɪєs</b></blockquote>"
         await _sp(cid=message.chat.id, p=getattr(config, "PM_START_IMG", None), c=tx, rm=b, eid=random.choice(SE))
     except Exception as e:
         print(f"[HANDLE_START_PRIVATE ERROR] {e}")
@@ -418,7 +469,7 @@ async def start_group(client: Client, message: Message):
         asyncio.create_task(_st())
         asyncio.create_task(check_chat_exists(message.chat.id))
         asyncio.create_task(_bst_group(message.chat, message.from_user, 'start'))
-        await _sp(cid=message.chat.id, p=getattr(config, "START_IMG", None), c="👋 Hello everyone! Rosie here.\nI'm ready to manage and protect this group. Type /help to see what I can do!")
+        await _sp(cid=message.chat.id, p=getattr(config, "START_IMG", None), c="👋 𝐇‌єʟʟσ 𝐄‌ᴠєꝛʏσηє! 𝐀‌xɪσϻ 𝐇‌єꝛє.\n𝐈‌'ᴍ 𝐑‌єᴧᴅʏ ᴛσ ᴍᴧηᴧɢє ᴧηᴅ ᴘꝛσᴛєᴄᴛ ᴛʜɪs ɢꝛσυᴘ 🛡️. \n\n➛ 𝐓‌ʏᴘє /help ᴛσ υηʟσᴄᴋ ᴍʏ ᴘσᴡєꝛs 🚀!")
     except Exception as e:
         print(f"[START_GROUP ERROR] {e}")
 
