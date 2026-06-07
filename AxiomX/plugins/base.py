@@ -99,10 +99,10 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
         if not p or not isinstance(p, str):
             if c:
                 try:
-                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, effect_id=eid, parse_mode=enums.ParseMode.HTML)
+                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, effect_id=eid, parse_mode="html")
                 except Exception as e:
                     print(f"[SP MSG ERROR] {type(e).__name__}: {e}")
-                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, parse_mode=enums.ParseMode.HTML)
+                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, parse_mode="html")
             return None
         kw = {'chat_id': cid, 'photo': p, 'caption': c, 'reply_markup': rm, 'parse_mode': enums.ParseMode.HTML}
         if rt: kw['reply_to_message_id'] = rt
@@ -121,7 +121,7 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
                     return await pbot.send_photo(**kw)
                 except Exception as plain_photo_error:
                     print(f"[SP PHOTO TYPE RETRY ERROR] {type(retry_error).__name__}: {retry_error}; {type(plain_photo_error).__name__}: {plain_photo_error}")
-                    return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
+                    return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode="html")
         except (BadRequest, RPCError) as e:
             if eid:
                 try:
@@ -131,7 +131,7 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
                 except Exception as retry_error:
                     print(f"[SP PHOTO RETRY ERROR] {type(retry_error).__name__}: {retry_error}")
             print(f"[SP PHOTO ERROR] {type(e).__name__}: {e}")
-            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
+            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode="html")
     except FloodWait as e:
         print(f"[SP FLOODWAIT] {e}")
         await asyncio.sleep(min(10, getattr(e, "value", 1)))
@@ -139,7 +139,7 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
     except Exception as e:
         print(f"[SP ERROR] {type(e).__name__}: {e}")
         try:
-            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
+            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode="html")
         except Exception as e2:
             print(f"[SP FALLBACK ERROR] {type(e2).__name__}: {e2}")
             try:
