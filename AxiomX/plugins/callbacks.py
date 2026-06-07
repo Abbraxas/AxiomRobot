@@ -9,6 +9,7 @@ from AxiomX import font, MODULE, HELP_CMD_IMG, HELP_MODULE_IMG, pbot
 from AxiomX.plugins.base import SE
 from AxiomX.helpers.misc import help_button, help_keyboard_data, get_help_button
 from pyrogram.enums import ButtonStyle
+from pyrogram import enums
 from pyrogram import filters as pfilters, types as ptypes
 import config
 
@@ -274,17 +275,17 @@ async def module_help_callback(client, query):
                     text=text,
                     reply_markup=ptypes.InlineKeyboardMarkup(buttons),
                     disable_web_page_preview=True,
-                    parse_mode="html"
+                    parse_mode=enums.ParseMode.HTML
                 )
             else:
-                await query.edit_message_caption(caption=text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode="html")
+                await query.edit_message_caption(caption=text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode=enums.ParseMode.HTML)
         except Exception as e:
             print(f"Error in module help for {module_key}: {e}")
             try:
                 fallback_text = f"**𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key.upper()}**\n\n{str(help_text)}"
                 fallback_text = html.escape(fallback_text)
                 buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
-                await query.edit_message_caption(caption=fallback_text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode="html")
+                await query.edit_message_caption(caption=fallback_text, reply_markup=ptypes.InlineKeyboardMarkup(buttons), parse_mode=enums.ParseMode.HTML)
             except Exception as fallback_error:
                 print(f"Fallback error for {module_key}: {fallback_error}")
                 plain_text = f"𝐇єʟᴘ ғσꝛ ϻσᴅυʟє: {module_key}\n\n{str(help_text)[:500]}"
