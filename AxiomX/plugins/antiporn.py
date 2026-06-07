@@ -13,13 +13,13 @@ import config
 
 __module__ = "𝐀ɴᴛɪ-𝐍sғᴡ🛡️"
 __help__ = """
-*𝐀ɴᴛɪ-𝐍sғᴡ🛡️* — Protect your group from porn content with AI detection
+*𝐀ηᴛɪ-𝐍sғᴡ🛡️* — 𝐏ꝛσᴛєᴄᴛ ʏσυꝛ ɢꝛσυᴘ ғꝛσϻ ᴘσꝛη ᴄσηᴛєηᴛ ᴡɪᴛʜ 𝐀𝐈 ᴅєᴛєᴄᴛɪση
 
-• `/antiporn` — Toggle anti-NSFW settings or check status.
-• `/nsfwstatus` — Check detection model status.
+• `/antiporn` — 𝐓σɢɢʟє ᴧηᴛɪ-𝐍𝐒𝐅𝐖 sєᴛᴛɪηɢs σꝛ ᴄʜєᴄᴋ sᴛᴧᴛυs.
+• `/nsfwstatus` — 𝐂ʜєᴄᴋ ᴅєᴛєᴄᴛɪση ϻσᴅєʟ sᴛᴧᴛυs.
 
-*Behavior:*
-Automatically scans and deletes NSFW media. User mode covers normal users, while Admin mode includes administrators.
+*𝐁єʜᴧᴠɪσꝛ:*
+𝐀υᴛσϻᴧᴛɪᴄᴧʟʟʏ sᴄᴧηs ᴧηᴅ ᴅєʟєᴛєs 𝐍𝐒𝐅𝐖 ϻєᴅɪᴧ. 𝐔sєꝛ ϻσᴅє ᴄσᴠєꝛs ησꝛϻᴧʟ υsєꝛs, ᴡʜɪʟє 𝐀ᴅϻɪη ϻσᴅє ɪηᴄʟυᴅєs ᴧᴅϻɪηɪsᴛꝛᴧᴛσꝛs.
 """
 
 class NSFWDetector:
@@ -148,7 +148,7 @@ async def get_antiporn_keyboard(chat_id: int):
 @pbot.on_message(filters.command(["antiporn", "antipornadmin"], prefixes=prefix_cmds) & filters.group)
 async def antiporn_cmd(_, message: Message):
     if not await is_user_admin(message.chat.id, message.from_user.id):
-        return await message.reply_text(font("❌ You must be an admin to use this command."))
+        return await message.reply_text(font("❌ 𝐘συ ϻυsᴛ ʙє ᴧη ᴧᴅϻɪη ᴛσ υsє ᴛʜɪs ᴄσϻϻᴧηᴅ."))
 
     if len(message.command) > 1:
         arg = message.command[1].lower()
@@ -167,10 +167,10 @@ async def antiporn_cmd(_, message: Message):
     a_mode = await get_antinsfw_admin(message.chat.id)
 
     status_text = (
-        f"🛡️ <b>Anti-NSFW Status</b>\n\n"
-        f"👥 <b>Users Mode:</b> {'Enabled' if u_mode else 'Disabled'}\n"
-        f"👮 <b>Admin Mode:</b> {'Enabled' if a_mode else 'Disabled'}\n\n"
-        f"Click the buttons below to toggle."
+        f"🛡️ <b>𝐀ηᴛɪ-𝐍𝐒𝐅𝐖 𝐒ᴛᴧᴛυs</b>\n\n"
+        f"👥 <b>𝐔sєꝛs 𝐌σᴅє:</b> {'𝐄ηᴧʙʟєᴅ' if u_mode else '𝐃ɪsᴧʙʟєᴅ'}\n"
+        f"👮 <b>𝐀ᴅϻɪη 𝐌σᴅє:</b> {'𝐄ηᴧʙʟєᴅ' if a_mode else '𝐃ɪsᴧʙʟєᴅ'}\n\n"
+        f"𝐂ʟɪᴄᴋ ᴛʜє ʙυᴛᴛσηs ʙєʟσᴡ ᴛσ ᴛσɢɢʟє."
     )
 
     await message.reply_text(
@@ -185,7 +185,7 @@ async def ap_toggle_cb(_, query: CallbackQuery):
     chat_id = query.message.chat.id
 
     if not await is_user_admin(chat_id, user_id):
-        return await query.answer(font("❌ This button is for admins only!"), show_alert=True)
+        return await query.answer(font("❌ 𝐓ʜɪs ʙυᴛᴛση ɪs ғσꝛ ᴧᴅϻɪηs σηʟʏ!"), show_alert=True)
 
     action = query.data.split("_")[-1]
 
@@ -200,10 +200,10 @@ async def ap_toggle_cb(_, query: CallbackQuery):
     a_mode = await get_antinsfw_admin(chat_id)
 
     status_text = (
-        f"🛡️ <b>Anti-NSFW Status</b>\n\n"
-        f"👥 <b>Users Mode:</b> {'Enabled' if u_mode else 'Disabled'}\n"
-        f"👮 <b>Admin Mode:</b> {'Enabled' if a_mode else 'Disabled'}\n\n"
-        f"Click the buttons below to toggle."
+        f"🛡️ <b>𝐀ηᴛɪ-𝐍𝐒𝐅𝐖 𝐒ᴛᴧᴛυs</b>\n\n"
+        f"👥 <b>𝐔sєꝛs 𝐌σᴅє:</b> {'𝐄ηᴧʙʟєᴅ' if u_mode else '𝐃ɪsᴧʙʟєᴅ'}\n"
+        f"👮 <b>𝐀ᴅϻɪη 𝐌σᴅє:</b> {'𝐄ηᴧʙʟєᴅ' if a_mode else '𝐃ɪsᴧʙʟєᴅ'}\n\n"
+        f"𝐂ʟɪᴄᴋ ᴛʜє ʙυᴛᴛσηs ʙєʟσᴡ ᴛσ ᴛσɢɢʟє."
     )
     
     await query.message.edit_text(
@@ -216,25 +216,25 @@ async def ap_toggle_cb(_, query: CallbackQuery):
 @pbot.on_message(filters.command("nsfwstatus", prefixes=prefix_cmds) & filters.group)
 async def nsfw_status_cmd(_, message: Message):
     if not await is_user_admin(message.chat.id, message.from_user.id):
-        return await message.reply_text(font("❌ You must be an admin to use this command."))
+        return await message.reply_text(font("❌ 𝐘συ ϻυsᴛ ʙє ᴧη ᴧᴅϻɪη ᴛσ υsє ᴛʜɪs ᴄσϻϻᴧηᴅ."))
     
     if detector.loaded:
         status_text = (
-            "✅ <b>Model Status: Ready</b>\n\n"
-            "🤖 <b>Engine:</b> FalconsAI NSFW Detection\n"
-            "⚡ <b>Performance:</b> Optimized & Fast\n"
-            "🎯 <b>Accuracy:</b> High Confidence Mode\n"
-            "📊 <b>Threshold:</b> 65%"
+            "✅ <b>𝐌σᴅєʟ 𝐒ᴛᴧᴛυs: 𝐑єᴧᴅʏ</b>\n\n"
+            "🤖 <b>𝐄ηɢɪηє:</b> 𝐅ᴧʟᴄσηs𝐀𝐈 𝐍𝐒𝐅𝐖 𝐃єᴛєᴄᴛɪση\n"
+            "⚡ <b>𝐏єꝛғσꝛϻᴧηᴄє:</b> 𝐎ᴘᴛɪϻɪᴢєᴅ & 𝐅ᴧsᴛ\n"
+            "🎯 <b>𝐀ᴄᴄυꝛᴧᴄʏ:</b> 𝐇ɪɢʜ 𝐂σηғɪᴅєηᴄє 𝐌σᴅє\n"
+            "📊 <b>𝐓ʜꝛєsʜσʟᴅ:</b> 𝟼𝟻%"
         )
     elif detector.loading:
         status_text = (
-            "🔄 <b>Model Loading...</b>\n\n"
-            "⏳ Please wait, model will be ready soon"
+            "🔄 <b>𝐌σᴅєʟ 𝐋σᴧᴅɪηɢ...</b>\n\n"
+            "⏳ 𝐏ʟєᴧsє ᴡᴧɪᴛ, ϻσᴅєʟ ᴡɪʟʟ ʙє ꝛєᴧᴅʏ sσση"
         )
     else:
         status_text = (
-            "❌ <b>Model Failed</b>\n\n"
-            "🐛 NSFW detection is currently <b>disabled</b>"
+            "❌ <b>𝐌σᴅєʟ 𝐅ᴧɪʟєᴅ</b>\n\n"
+            "🐛 𝐍𝐒𝐅𝐖 ᴅєᴛєᴄᴛɪση ɪs ᴄυꝛꝛєηᴛʟʏ <b>ᴅɪsᴧʙʟєᴅ</b>"
         )
     
     await message.reply_text(font(status_text), parse_mode=enums.ParseMode.HTML)
@@ -287,10 +287,10 @@ async def auto_nsfw_check_pyro(client, message: Message):
             
             mention = f"<a href='tg://user?id={user_id}'>{html.escape(message.from_user.first_name if message.from_user else 'User')}</a>"
             warning = await message.reply_text(
-                f"🔞 <b>NSFW CONTENT DETECTED!</b>\n\n"
-                f"👤 <b>User:</b> {mention}\n"
-                f"⚠️ <b>Action:</b> Content removed automatically\n"
-                f"🛡️ <b>Reason:</b> Inappropriate content",
+                f"🔞 <b>𝐍𝐒𝐅𝐖 𝐂𝐎𝐍𝐓𝐄𝐍𝐓 𝐃𝐄𝐓𝐄𝐂𝐓𝐄𝐃!</b>\n\n"
+                f"👤 <b>𝐔sєꝛ:</b> {mention}\n"
+                f"⚠️ <b>𝐀ᴄᴛɪση:</b> 𝐂σηᴛєηᴛ ꝛєϻσᴠєᴅ ᴧυᴛσϻᴧᴛɪᴄᴧʟʟʏ\n"
+                f"🛡️ <b>𝐑єᴧsση:</b> 𝐈ηᴧᴘᴘꝛσᴘꝛɪᴧᴛє ᴄσηᴛєηᴛ",
                 parse_mode=enums.ParseMode.HTML
             )
             await asyncio.sleep(5)
