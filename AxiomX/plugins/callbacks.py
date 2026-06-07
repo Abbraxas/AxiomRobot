@@ -249,7 +249,9 @@ async def module_help_callback(client, query):
         import random
         from AxiomX.plugins.base import _sp
         await _sp(cid=query.message.chat.id, p=config.HELP_CMD_IMG, c=caption, rm=ptypes.InlineKeyboardMarkup(current_page_buttons), eid=random.choice(SE))
-        
+    except Exception as e:
+        print(f"[SP ERROR] {type(e).__name__}: {e}")
+    
     elif len(data) == 3:
         module_key = data[1]
         await query.answer(f"𝐇єꝛє ɪs ᴛʜє ʜєʟᴘ ғσꝛ {module_key}")
