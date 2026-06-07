@@ -153,7 +153,7 @@ async def _sm(cid, t, rm=None, eid=None, rt=None):
         if isinstance(t, (list, tuple)): t = str(t[0]) if t else ""
         if not isinstance(t, str): t = str(t)
         if not t: return None
-        kw = {'chat_id': cid, 'text': t, 'reply_markup': rm, 'parse_mode': enums.ParseMode.HTML}}
+        kw = {'chat_id': cid, 'text': t, 'reply_markup': rm, 'parse_mode': enums.ParseMode.HTML}
         if rt: kw['reply_to_message_id'] = rt
         if eid:
             try:
