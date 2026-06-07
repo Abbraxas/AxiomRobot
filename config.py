@@ -42,7 +42,7 @@ LOG_GROUP_ID = int(getenv("LOG_GROUP_ID", "0"))
 
 SUPPORT_GROUP = getenv("SUPPORT_GROUP", "https://t.me/Axlomm")
 
-START_IMG_URL = getenv("START_IMG_URL", "https://files.catbox.moe/d2l5nj.png")
+START_IMG_URL = getenv("START_IMG_URL", "https://litter.catbox.moe/jkgyfc.jpg")
 
 
 SUPPORT_CHAT = getenv('SUPPORT_CHAT', 'Axlomm')
