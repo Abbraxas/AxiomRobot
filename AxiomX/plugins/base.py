@@ -166,7 +166,10 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None):
         await asyncio.sleep(min(10, getattr(e, "value", 1)))
         return await _sp(cid, p, c, rm, eid, rt)
     except Exception as e:
+        import traceback
+        
         print(f"[SP ERROR] {e}")
+        traceback.print_exc()
         try: return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm)
         except Exception as e2: 
             print(f"[SP FALLBACK ERROR] {e2}")
