@@ -3,13 +3,12 @@ import time
 import html
 import re
 from functools import lru_cache
-from AxiomX import SUPPORT_CHAT, UPDATE_CHANNEL, BOT_NAME
-from AxiomX.helpers.pyro_utils import gen_link
-from AxiomX import font, MODULE, HELP_CMD_IMG, HELP_MODULE_IMG, pbot
-from AxiomX.plugins.base import SE
-from AxiomX.helpers.misc import help_button, help_keyboard_data, get_help_button
+from AloneX import SUPPORT_CHAT, UPDATE_CHANNEL, BOT_NAME
+from AloneX.helpers.pyro_utils import gen_link
+from AloneX import font, MODULE, HELP_CMD_IMG, HELP_MODULE_IMG, pbot
+from AloneX.plugins.base import SE
+from AloneX.helpers.misc import help_button, help_keyboard_data, get_help_button
 from pyrogram.enums import ButtonStyle
-from pyrogram import enums
 from pyrogram import filters as pfilters, types as ptypes
 import config
 
@@ -262,7 +261,7 @@ async def module_help_callback(client, query):
             clean_help_text = safe_markdown_text(help_text)
             clean_module_name_display = clean_module_name(module_key)
             text = (
-                f"**⚡ 𝐇єʟᴘ ғσꝛ ᴛʜє ϻσᴅυʟє**: **{clean_module_name_display.upper()}**\n\n"
+                f"**⚡️ 𝐇єʟᴘ ғσꝛ ᴛʜє ϻσᴅυʟє**: **{clean_module_name_display.upper()}**\n\n"
                 f"{clean_help_text}"
             )
             buttons = [[ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"help_{user.id}", style=ButtonStyle.PRIMARY)]]
@@ -321,9 +320,9 @@ async def back_to_start_callback(client, query):
     buttons = [
         [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.SUCCESS)],
         [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), user_id=config.MUSIC_UID, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('⚙ 𝐇‌єʟᴘ ⚙'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY)],
+         ptypes.InlineKeyboardButton(font('⚙️ 𝐇‌єʟᴘ ⚙️'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY)],
          [ptypes.InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏︎'), url=support_url, style=ButtonStyle.SUCCESS)],
+         ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)],
         [ptypes.InlineKeyboardButton(font('σᴡηєꝛ ✧ ᴀxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.DANGER)]
     ]
     caption = (
@@ -343,5 +342,5 @@ async def back_to_start_callback(client, query):
         pass
 
     import random
-    from AxiomX.plugins.base import _sp
+    from AloneX.plugins.base import _sp
     await _sp(cid=query.message.chat.id, p=config.PM_START_IMG, has_spoiler=True,c=caption, rm=ptypes.InlineKeyboardMarkup(buttons), eid=random.choice(SE))
