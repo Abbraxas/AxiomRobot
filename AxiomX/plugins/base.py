@@ -106,12 +106,12 @@ def _gsb(uid):
                 InlineKeyboardButton(
                     font("🎧 𝐌‌υsɪᴄ"),
                     user_id=config.MUSIC_UID,
-                    style=ButtonStyle.SUCCESS
+                    style=ButtonStyle.PRIMARY
                 ),
                 InlineKeyboardButton(
                     font("⚙️ 𝐇‌єʟᴘ ⚙️"),
                     callback_data=f"help_{uid}",
-                    style=ButtonStyle.PRIMARY
+                    style=ButtonStyle.DANGER
                 ),
             ],
 
@@ -119,12 +119,12 @@ def _gsb(uid):
                 InlineKeyboardButton(
                     font("𝐔‌ᴘᴅᴧᴛєs ⎘"),
                     url=uu,
-                    style=ButtonStyle.SECONDARY
+                    style=ButtonStyle.PRIMARY
                 ),
                 InlineKeyboardButton(
                     font("𝐒‌υᴘᴘσꝛᴛ ☏"),
                     url=su,
-                    style=ButtonStyle.DANGER
+                    style=ButtonStyle.PRIMARY
                 ),
             ],
 
