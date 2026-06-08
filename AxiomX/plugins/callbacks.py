@@ -36,6 +36,7 @@ async def get_cached_bot_info(client):
 def escape_markdown_v2(text: str) -> str:
     return _ESCAPE_PATTERN.sub(r'\\\1', text)
 
+
 def convert_markdown_for_pyrogram(text: str) -> str:
     if not text:
         return text
