@@ -104,8 +104,8 @@ WEB_SLEEP = int(getenv('WEB_SLEEP', '240'))
 
 # pagination & stuffs
 AUTO_DEL = int(getenv('AUTO_DEL', '10'))
-BTN_COLUMNS = int(getenv('BTN_COLUMNS', '2'))
-BTN_ROWS = int(getenv('BTN_ROWS', '6'))
+BTN_COLUMNS = int(getenv('BTN_COLUMNS', '3'))
+BTN_ROWS = int(getenv('BTN_ROWS', '3'))
 
 
 # some media source
