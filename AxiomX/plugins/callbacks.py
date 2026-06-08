@@ -228,7 +228,7 @@ async def module_help_callback(client, query):
         current_page_buttons.append(pagination_buttons)
         current_page_buttons.append([ptypes.InlineKeyboardButton(font("🔄 Back"), callback_data=f"back_{user.id}", style=ButtonStyle.PRIMARY)])
         
-        mention = f"[{user.first_name}](tg://user?id={user.id})"
+        mention = f'<a href="tg://user?id={user.id}">{html.escape(user.first_name)}</a>'
         caption = (
             f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
             f"<blockquote><b>𝐇‌ɪɪ  {mention}!\n\n"
