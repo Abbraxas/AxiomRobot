@@ -304,11 +304,11 @@ async def back_to_start_callback(client, query):
         return await query.answer("⚠️ You can't trigger others commands!", show_alert=True)
     
     await query.answer(font("Here is the start menu..."))
-    
+
     user = query.from_user
-    mention = f"[{user.first_name}](tg://user?id={user.id})"
+    mention = f'<a href="tg://user?id={user.id}">{html.escape(user.first_name)}</a>'
     bot_info = await get_cached_bot_info(client)
-    bot_mention = f"[{bot_info.first_name}](tg://user?id={bot_info.id})"
+    bot_mention = f'<a href="tg://user?id={bot_info.id}">{html.escape(bot_info.first_name)}</a>'
     bot_username = bot_info.username
     
     support_url = SUPPORT_CHAT if SUPPORT_CHAT.startswith("http") else f'https://t.me/{SUPPORT_CHAT.lstrip("@")}'
@@ -316,11 +316,11 @@ async def back_to_start_callback(client, query):
     
     buttons = [
         [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
-        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), url=f'https://t.me/vcXmnvbot?start=true', style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('⚙️ 𝐇‌єʟᴘ ⚙️'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY)],
-         [ptypes.InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)],
-        [ptypes.InlineKeyboardButton(font('σᴡηєꝛ ✧ ᴀxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.DANGER)]
+        [ptypes.InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.PRIMARY),
+         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f'https://t.me/vcXmnvbot?start=true', style=ButtonStyle.SUCCESS)],
+         [ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
+         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)],
+        [ptypes.InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)]
     ]
     caption = (
         f"<blockquote><b>⍣ 𝐇‌єʏᴧ {mention}\n"
