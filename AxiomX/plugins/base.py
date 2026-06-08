@@ -459,7 +459,42 @@ async def start_group(client: Client, message: Message):
         asyncio.create_task(_st())
         asyncio.create_task(check_chat_exists(message.chat.id))
         asyncio.create_task(_bst_group(message.chat, message.from_user, 'start'))
-        await _sp(cid=message.chat.id, p=getattr(config, "START_IMG", None), c="👋 𝐇‌єʟʟσ 𝐄‌ᴠєꝛʏσηє! 𝐀‌xɪσϻ 𝐇‌єꝛє.\n𝐈‌'ᴍ 𝐑‌єᴧᴅʏ ᴛσ ᴍᴧηᴧɢє ᴧηᴅ ᴘꝛσᴛєᴄᴛ ᴛʜɪs ɢꝛσυᴘ 🛡️.\n➛ 𝐓‌ʏᴘє /help ᴛσ υηʟσᴄᴋ ᴍʏ ᴘσᴡєꝛs 🚀")
+
+        buttons = InlineKeyboardMarkup(
+            [
+                [
+                    InlineKeyboardButton(
+                        font("❍ᴡηєꝛȺxɪσϻ"),
+                        user_id=config.AXIOM_OWNER_ID,
+                        style=ButtonStyle.DANGER
+                    )
+                ],
+                [
+                    InlineKeyboardButton(
+                        font("＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐍‌єᴡ 𝐂‌ʜᴧᴛ ＋"),
+                        url=f"https://t.me/{BOT_UN}?startgroup=true",
+                        style=ButtonStyle.SUCCESS
+                    )
+                ]
+            ]
+        )
+
+        await _sp(
+            cid=message.chat.id,
+            p=getattr(config, "START_IMG", None),
+            c=(
+                "<blockquote><b>"
+                "👋 𝐇‌єʟʟσ 𝐄‌ᴠєꝛʏσηє! 𝐀‌xɪσϻ 𝐇‌єꝛє.\n"
+                "𝐈‌'ᴍ 𝐑‌єᴧᴅʏ ᴛσ ᴍᴧηᴧɢє ᴧηᴅ ᴘꝛσᴛєᴄᴛ ᴛʜɪs ɢꝛσυᴘ 🛡️."
+                "</b></blockquote>\n\n"
+                "<blockquote><b>"
+                "➛ 𝐓‌ʏᴘє /help ᴛσ υηʟσᴄᴋ ᴍʏ ᴘσᴡєꝛs 🚀"
+                "</b></blockquote>"
+            ),
+            rm=buttons,
+            has_spoiler=True
+        )
+
     except Exception as e:
         print(f"[START_GROUP ERROR] {e}")
 
