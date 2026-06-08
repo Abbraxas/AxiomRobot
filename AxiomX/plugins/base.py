@@ -1,4 +1,5 @@
 import base64
+import html
 import asyncio
 import config
 import logging
@@ -24,6 +25,7 @@ from AxiomX.plugins.settings import handle_settings_deeplink
 
 logging.basicConfig(level=logging.ERROR)
 logger = logging.getLogger(__name__)
+
 
 _user_cache = {}
 _chat_cache = {}
@@ -85,73 +87,27 @@ def _gbi(): return _bi
 def _gsb(uid):
     su = SUPPORT_CHAT if SUPPORT_CHAT.startswith("http") else f"https://t.me/{SUPPORT_CHAT.lstrip('@')}"
     uu = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f"https://t.me/{UPDATE_CHANNEL.lstrip('@')}"
+    au = f"https://t.me/{BOT_UN}?startgroup=true"
+    owner_id = getattr(config, "OWNER_ID", 0) or getattr(config, "AXIOM_OWNER_ID", 0)
+    owner_url = f"tg://openmessage?user_id={owner_id}" if owner_id else su
+    owner_button = InlineKeyboardButton(font('❍ᴡηєꝛ ✧ Ⱥꭙɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.SUCCESS)
+    return InlineKeyboardMarkup([[InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=au, style=ButtonStyle.SUCCESS)], [InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), url=f"https://t.me/vcxmnvbot?start=true", style=ButtonStyle.DANGER), InlineKeyboardButton(font('⚙ 𝐇‌єʟᴘ ⚙'), callback_data=f'help_{uid}', style=ButtonStyle.PRIMARY)], [InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=uu, style=ButtonStyle.DANGER), InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏︎'), url=su, style=ButtonStyle.DANGER)], [owner_button]])
 
-    au = (
-        f"https://t.me/{BOT_UN}"
-        "?startgroup=true&admin=manage_chat+change_info+post_messages+"
-        "edit_messages+delete_messages+invite_user"
-    )
-
-    return InlineKeyboardMarkup(
-        [
-            [
-                InlineKeyboardButton(
-                    font("＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋"),
-                    url=au,
-                    style=ButtonStyle.SUCCESS
-                )
-            ],
-
-            [
-                InlineKeyboardButton(
-                    font("🎧 𝐌‌υsɪᴄ"),
-                    user_id=config.MUSIC_UID,
-                    style=ButtonStyle.PRIMARY
-                ),
-                InlineKeyboardButton(
-                    font("⚙️ 𝐇‌єʟᴘ ⚙️"),
-                    callback_data=f"help_{uid}",
-                    style=ButtonStyle.DANGER
-                ),
-            ],
-
-            [
-                InlineKeyboardButton(
-                    font("𝐔‌ᴘᴅᴧᴛєs ⎘"),
-                    url=uu,
-                    style=ButtonStyle.PRIMARY
-                ),
-                InlineKeyboardButton(
-                    font("𝐒‌υᴘᴘσꝛᴛ ☏"),
-                    url=su,
-                    style=ButtonStyle.PRIMARY
-                ),
-            ],
-
-            [
-                InlineKeyboardButton(
-                    font("σᴡηєꝛ ✧ ᴀxɪσϻ"),
-                    user_id=config.AXIOM_UID,
-                    style=ButtonStyle.SUCCESS
-                )
-            ],
-        ]
-    )
-
-
-async def _sp(cid, p, c=None, rm=None, eid=None, rt=None):
+async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
     try:
         if isinstance(p, (list, tuple)): p = p[0] if p else None
         if isinstance(c, (list, tuple)): c = c[0] if c else None
         if not p or not isinstance(p, str):
             if c:
-                try: return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, effect_id=eid)
-                except Exception as e: 
-                    print(f"[SP MSG ERROR] {e}")
-                    return await pbot.send_message(chat_id=cid, text=c)
+                try:
+                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, effect_id=eid, parse_mode=enums.ParseMode.HTML)
+                except Exception as e:
+                    print(f"[SP MSG ERROR] {type(e).__name__}: {e}")
+                    return await pbot.send_message(chat_id=cid, text=c, reply_markup=rm, reply_to_message_id=rt, parse_mode=enums.ParseMode.HTML)
             return None
-        kw = {'chat_id': cid, 'photo': p, 'caption': c, 'reply_markup': rm}
+        kw = {'chat_id': cid, 'photo': p, 'caption': c, 'reply_markup': rm, 'parse_mode': enums.ParseMode.HTML}
         if rt: kw['reply_to_message_id'] = rt
+        if has_spoiler is not None: kw['has_spoiler'] = has_spoiler
         try:
             if eid: kw['message_effect_id'] = eid
             return await pbot.send_photo(**kw)
@@ -160,20 +116,38 @@ async def _sp(cid, p, c=None, rm=None, eid=None, rt=None):
                 kw.pop('message_effect_id', None)
                 kw['effect_id'] = eid
                 return await pbot.send_photo(**kw)
-            except: raise
+            except Exception as retry_error:
+                kw.pop('effect_id', None)
+                try:
+                    return await pbot.send_photo(**kw)
+                except Exception as plain_photo_error:
+                    print(f"[SP PHOTO TYPE RETRY ERROR] {type(retry_error).__name__}: {retry_error}; {type(plain_photo_error).__name__}: {plain_photo_error}")
+                    return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
+        except (BadRequest, RPCError) as e:
+            if eid:
+                try:
+                    kw.pop('message_effect_id', None)
+                    kw.pop('effect_id', None)
+                    return await pbot.send_photo(**kw)
+                except Exception as retry_error:
+                    print(f"[SP PHOTO RETRY ERROR] {type(retry_error).__name__}: {retry_error}")
+            print(f"[SP PHOTO ERROR] {type(e).__name__}: {e}")
+            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
     except FloodWait as e:
         print(f"[SP FLOODWAIT] {e}")
         await asyncio.sleep(min(10, getattr(e, "value", 1)))
-        return await _sp(cid, p, c, rm, eid, rt)
+        return await _sp(cid, p, c, rm, eid, rt, has_spoiler)
     except Exception as e:
-        import traceback
-        
-        print(f"[SP ERROR] {e}")
-        traceback.print_exc()
-        try: return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm)
-        except Exception as e2: 
-            print(f"[SP FALLBACK ERROR] {e2}")
-            return None
+        print(f"[SP ERROR] {type(e).__name__}: {e}")
+        try:
+            return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", reply_markup=rm, parse_mode=enums.ParseMode.HTML)
+        except Exception as e2:
+            print(f"[SP FALLBACK ERROR] {type(e2).__name__}: {e2}")
+            try:
+                return await pbot.send_message(chat_id=cid, text=c or "❌ Photo failed to send.", parse_mode=enums.ParseMode.DISABLED)
+            except Exception as e3:
+                print(f"[SP PLAIN FALLBACK ERROR] {type(e3).__name__}: {e3}")
+                return None
 
 async def _sm(cid, t, rm=None, eid=None, rt=None):
     try:
@@ -359,11 +333,11 @@ async def _bst(uid, u, cmd):
         w = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         un = f"@{u.username}" if u.username else "No Username"
         if us == 'new':
-            lt = f"⚡ **New User Started Bot**\n\n**👤 User:** {u.mention}\n**🆔 ID:** `{uid}`\n**🔗 Username:** {un}\n**📍 Source:** Direct DM\n**🔧 Command:** `/{cmd}`\n**📅 Date:** `{w}`"
+            lt = f"**❖ 𝐍‌єᴡ 𝐔‌sєꝛ Sᴛᴧꝛᴛєᴅ 𝐓‌ʜє 𝐀‌xɪσϻ 𝐌‌ᴧηᴧɢєꝛ 𝐁‌σᴛ **\n\n**✧ 𝐔‌sєꝛ:** {u.mention}\n**✧ 𝐈‌𝐃‌:** `{uid}`\n**✧ 𝐔‌sєꝛηᴧᴍє:** {un}\n**✧ Sσυꝛᴄє:** 𝐃‌ɪꝛєᴄᴛ 𝐃‌𝐌‌\n**✧ 𝐂‌σᴍᴍᴧηᴅ:** `/{cmd}`\n**✧ 𝐃‌ᴧᴛє:** `{w}`"
         elif us == 'group_inactive':
-            lt = f"⚡ **New Active User**\n\n**👤 User:** {u.mention}\n**🆔 ID:** `{uid}`\n**🔗 Username:** {un}\n**📍 Source:** Group → DM\n**🔧 Command:** `/{cmd}`\n**📅 Date:** `{w}`"
+            lt = f"**❖ 𝐍‌єᴡ 𝐀‌ᴄᴛɪᴠє 𝐔‌sєꝛ Sᴛᴧꝛᴛєᴅ 𝐓‌ʜє 𝐀‌xɪσϻ 𝐌‌ᴧηᴧɢєꝛ 𝐁‌σᴛ**\n\n**✧ 𝐔‌sєꝛ:** {u.mention}\n**✧ 𝐈‌𝐃‌:** `{uid}`\n**✧ 𝐔‌sєꝛηᴧᴍє:** {un}\n**✧ Sσυꝛᴄє:** 𝐆‌ꝛσυᴘ → 𝐃‌𝐌‌\n**✧ 𝐂‌σᴍᴍᴧηᴅ:** `/{cmd}`\n**✧ 𝐃‌ᴧᴛє:** `{w}`"
         else:
-            lt = f"⚡ **User Started Bot**\n\n**👤 User:** {u.mention}\n**🆔 ID:** `{uid}`\n**🔗 Username:** {un}\n**📍 Source:** Returning User\n**🔧 Command:** `/{cmd}`\n**📅 Date:** `{w}`"
+            lt = f"**❖ 𝐔‌sєꝛ Sᴛᴧꝛᴛєᴅ 𝐓‌ʜє 𝐀‌xɪσϻ 𝐌‌ᴧηᴧɢєꝛ 𝐁‌σᴛ**\n\n**✧ 𝐔‌sєꝛ:** {u.mention}\n**✧ 𝐈‌𝐃‌:** `{uid}`\n**✧ 𝐔‌sєꝛηᴧᴍє:** {un}\n**✧ Sσυꝛᴄє:** 𝐑‌єᴛυꝛηɪηɢ 𝐔‌sєꝛ\n**✧ 𝐂‌σᴍᴍᴧηᴅ:** `/{cmd}`\n**✧ 𝐃‌ᴧᴛє:** `{w}`"
         if LOGS_CHANNEL:
             asyncio.create_task(pbot.send_message(LOGS_CHANNEL, lt))
     except Exception as e:
@@ -373,7 +347,7 @@ async def _bst_group(chat, u, cmd):
     try:
         w = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         un = f"@{u.username}" if u.username else "No Username"
-        lt = f"⚡ **Bot Started in Group**\n\n**👥 Group:** {chat.title}\n**🆔 Chat ID:** `{chat.id}`\n**👤 Started By:** {u.mention}\n**🆔 User ID:** `{u.id}`\n**🔗 Username:** {un}\n**🔧 Command:** `/{cmd}`\n**📅 Date:** `{w}`"
+        lt = f"**❖ 𝐓‌ʜє 𝐀‌xɪσϻ 𝐌‌ᴧηᴧɢєꝛ 𝐁‌σᴛ Sᴛᴧꝛᴛєᴅ 𝐈‌η 𝐆‌ꝛσυᴘ 𝐍‌σᴡ**\n\n**✧ 𝐆‌ꝛσυᴘ:** {chat.title}\n**✧ 𝐂‌ʜᴧᴛ 𝐈‌𝐃‌:** `{chat.id}`\n**✧ 𝐒‌ᴛᴧꝛᴛєᴅ 𝐁‌ʏ:** {u.mention}\n**✧ 𝐔‌sєꝛ 𝐈‌𝐃‌:** `{u.id}`\n**✧ 𝐔‌sєꝛηᴧᴍє :** {un}\n**✧ 𝐂‌σᴍᴍᴧηᴅ:** `/{cmd}`\n**✧ 𝐃‌ᴧᴛє:** `{w}`"
         if LOGS_CHANNEL:
             asyncio.create_task(pbot.send_message(LOGS_CHANNEL, lt))
     except Exception as e:
@@ -446,10 +420,13 @@ async def _handle_start_private(message: Message):
                 asyncio.create_task(activate_user(uid))
         
         bi = _gbi()
-        bm = f"[{bi.first_name}](tg://user?id={bi.id})" if bi else "I"
+        bm = f'<a href="tg://user?id={bi.id}">{html.escape(bi.first_name or BOT_UN)}</a>' if bi else "I"
+        um = f'<a href="tg://user?id={u.id}">{html.escape(u.first_name or "there")}</a>'
         b = _gsb(uid)
-        tx = f"<blockquote><b>⍣ 𝐇‌єʏᴧ {u.mention} \n𝐈‌'ϻ {bm} 𝐀‌η 𝐀‌ᴅᴠᴧηᴄє 𝐀‌𝐈‌ 𝐈‌ηᴛєɢꝛᴧᴛєᴅ 𝐖‌ɪᴛʜ 𝐑‌σʙσᴛ, 𝐈‌'ʟʟ 𝐌‌ᴧηᴧɢє 𝐘‌συꝛ 𝐆‌ꝛσυᴘ 𝐄‌ᴧsɪʟʏ.</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>➛ 70+ 𝐌‌υʟᴛɪᴘʟє 𝐅‌єᴧᴛυꝛєs 𝐖‌ɪᴛʜ 𝐀‌𝐈‌. \n➛ 𝐄‌ᴧsʏ 𝐓‌σ 𝐔‌sє, 𝐀‌ʟʟ 𝐈‌η 𝐎‌ηє 𝐁‌σᴛ.\n➛ 𝐒‌ᴧғєsᴛ 𝐆‌ꝛσυᴘ 𝐌‌ᴧηᴧɢєᴍєηᴛ 𝐁‌σᴛ</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>⍣ 𝐇‌ɪᴛ 𝐓‌ʜє /help 𝐁‌υᴛᴛση 𝐓‌σ 𝐊‌ησᴡ 𝐌‌ʏ 𝐀‌ʙɪʟɪᴛɪєs</b></blockquote>"
-        await _sp(cid=message.chat.id, p=getattr(config, "PM_START_IMG", None), c=tx, rm=b, eid=random.choice(SE))
+        tx = f"<blockquote><b>⍣ 𝐇‌єʏᴧ {um}\n✧ 𝐈‌'ϻ {bm} 𝐀‌η 𝐀‌ᴅᴠᴧηᴄє 𝐀‌𝐈‌ 𝐈‌ηᴛєɢꝛᴧᴛєᴅ 𝐖‌ɪᴛʜ 𝐑‌σʙσᴛ, 𝐈‌'ʟʟ 𝐌‌ᴧηᴧɢє 𝐘‌συꝛ 𝐆‌ꝛσυᴘ 𝐄‌ᴧsɪʟʏ.</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>➛ 70+ 𝐌‌υʟᴛɪᴘʟє 𝐅‌єᴧᴛυꝛєs 𝐖‌ɪᴛʜ 𝐀‌𝐈‌\n➛ 𝐄‌ᴧsʏ 𝐓‌σ 𝐔‌sє, 𝐀‌ʟʟ 𝐈‌η 𝐎‌ηє 𝐁‌σᴛ\n➛ 𝐒‌ᴧғєsᴛ 𝐆‌ꝛσυᴘ 𝐌‌ᴧηᴧɢєᴍєηᴛ 𝐁‌σᴛ</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>⍣ 𝐇‌ɪᴛ 𝐓‌ʜє /help 𝐁‌υᴛᴛση 𝐓‌σ 𝐊‌ησᴡ 𝐌‌ʏ 𝐀‌ʙɪʟɪᴛɪєs</b></blockquote>"
+        sent = await _sp(cid=message.chat.id, p=getattr(config, "PM_START_IMG", None), c=tx, rm=b, eid=random.choice(SE), has_spoiler=True)
+        if not sent:
+            await _sm(message.chat.id, "Hello — start menu photo failed, but I am online. Use /help to open commands.", rm=b)
     except Exception as e:
         print(f"[HANDLE_START_PRIVATE ERROR] {e}")
         try: await _sm(message.chat.id, "Hello — something went wrong while showing start. Check logs.")
@@ -472,7 +449,7 @@ async def start_group(client: Client, message: Message):
         asyncio.create_task(_st())
         asyncio.create_task(check_chat_exists(message.chat.id))
         asyncio.create_task(_bst_group(message.chat, message.from_user, 'start'))
-        await _sp(cid=message.chat.id, p=getattr(config, "START_IMG", None), c="👋 𝐇‌єʟʟσ 𝐄‌ᴠєꝛʏσηє! 𝐀‌xɪσϻ 𝐇‌єꝛє.\n𝐈‌'ᴍ 𝐑‌єᴧᴅʏ ᴛσ ᴍᴧηᴧɢє ᴧηᴅ ᴘꝛσᴛєᴄᴛ ᴛʜɪs ɢꝛσυᴘ 🛡️. \n\n➛ 𝐓‌ʏᴘє /help ᴛσ υηʟσᴄᴋ ᴍʏ ᴘσᴡєꝛs 🚀!")
+        await _sp(cid=message.chat.id, p=getattr(config, "START_IMG", None), c="👋 𝐇‌єʟʟσ 𝐄‌ᴠєꝛʏσηє! 𝐀‌xɪσϻ 𝐇‌єꝛє.\n𝐈‌'ᴍ 𝐑‌єᴧᴅʏ ᴛσ ᴍᴧηᴧɢє ᴧηᴅ ᴘꝛσᴛєᴄᴛ ᴛʜɪs ɢꝛσυᴘ 🛡️.\n➛ 𝐓‌ʏᴘє /help ᴛσ υηʟσᴄᴋ ᴍʏ ᴘσᴡєꝛs 🚀")
     except Exception as e:
         print(f"[START_GROUP ERROR] {e}")
 
@@ -511,7 +488,7 @@ async def help_private(client: Client, message: Message):
         if not b:
             await _sm(message.chat.id, "Help buttons not available.")
             return
-        ht = f"━━━━━━━━━━━━━━━━━━━\n<blockquote><b>{font('Hii')} {u.mention}!\n\n{font('Need help or want to support us?')}\n\n{font('Main available commands:')}\n- /support : {font('Connect with our support.')}\n- /alive : {font('Check uptime')}\n- /donate : {font('For information about donations!')}\n- /privacy : {font('Learn how we protect your privacy.')}\n- {font('In a group: Get your group settings.')}</b></blockquote>\n━━━━━━━━━━━━━━━━━━━"
+        ht = f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n<blockquote><b>{font('Hii')} {u.mention}!\n\n{font('Need help or want to support us?')}\n\n{font('Main available commands:')}\n- /support : {font('Connect with our support.')}\n- /alive : {font('Check uptime')}\n- /donate : {font('For information about donations!')}\n- /privacy : {font('Learn how we protect your privacy.')}\n- {font('In a group: Get your group settings.')}</b></blockquote>\n•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•"
         await _sp(cid=message.chat.id, p=getattr(config, "HELP_CMD_IMG", None), c=ht, rm=b, eid=random.choice(SE))
     except Exception as e:
         print(f"[HELP_PRIVATE ERROR] {e}")
