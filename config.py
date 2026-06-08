@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-prefix_cmds = ['', '!' ,'?', '$', '/', '\\', '.', '*', '-', '&', '#', ',', '@']
+prefix_cmds = ['\', '!' ,'?', '$', '/', '\\', '.', '*', '-', '&', '#', ',', '@']
 
 
 # for stream 
