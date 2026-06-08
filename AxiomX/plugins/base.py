@@ -88,10 +88,20 @@ def _gsb(uid):
     su = SUPPORT_CHAT if SUPPORT_CHAT.startswith("http") else f"https://t.me/{SUPPORT_CHAT.lstrip('@')}"
     uu = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f"https://t.me/{UPDATE_CHANNEL.lstrip('@')}"
     au = f"https://t.me/{BOT_UN}?startgroup=true"
-    owner_id = getattr(config, "OWNER_ID", 0) or getattr(config, "AXIOM_OWNER_ID", 0)
-    owner_url = f"tg://openmessage?user_id={owner_id}" if owner_id else su
-    owner_button = InlineKeyboardButton(font('❍ᴡηєꝛ ✧ Ⱥꭙɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.SUCCESS)
-    return InlineKeyboardMarkup([[InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=au, style=ButtonStyle.SUCCESS)], [InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), url=f"https://t.me/vcxmnvbot?start=true", style=ButtonStyle.DANGER), InlineKeyboardButton(font('⚙ 𝐇‌єʟᴘ ⚙'), callback_data=f'help_{uid}', style=ButtonStyle.PRIMARY)], [InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=uu, style=ButtonStyle.DANGER), InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏︎'), url=su, style=ButtonStyle.DANGER)], [owner_button]])
+    return InlineKeyboardMarkup([
+        [InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=au, style=ButtonStyle.SUCCESS)], 
+        [
+            InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
+            InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f"https://t.me/vcxmnvbot?start=true", style=ButtonStyle.PRIMARY)
+        ], 
+        [
+            InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=uu, style=ButtonStyle.PRIMARY), 
+            InlineKeyboardButton(font('Λxɪσϻ 𝐒‌υᴘᴘσꝛᴛ ☏'), url=su, style=ButtonStyle.PRIMARY)
+        ],
+        [
+            InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{uid}', style=ButtonStyle.SUCCESS)
+        ]
+    ])
 
 async def _sp(cid, p, c=None, rm=None, eid=None, rt=None, has_spoiler=None):
     try:
