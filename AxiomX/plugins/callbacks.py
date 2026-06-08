@@ -316,7 +316,7 @@ async def back_to_start_callback(client, query):
     
     buttons = [
         [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
-        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), user_id=config.MUSIC_UID, style=ButtonStyle.SUCCESS),
+        [ptypes.InlineKeyboardButton(font('🎧 𝐌‌υsɪᴄ'), url=f'https://t.me/vcXmnvbot?start=true', style=ButtonStyle.SUCCESS),
          ptypes.InlineKeyboardButton(font('⚙️ 𝐇‌єʟᴘ ⚙️'), callback_data=f'help_{user_id}', style=ButtonStyle.PRIMARY)],
          [ptypes.InlineKeyboardButton(font('𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
          ptypes.InlineKeyboardButton(font('𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)],
