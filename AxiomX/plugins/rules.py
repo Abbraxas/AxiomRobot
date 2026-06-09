@@ -84,10 +84,9 @@ async def rules_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     chat = update.effective_chat
     data = await get_all_rules_data(chat.id)
     btn_text = data['button']
-    
-    from pyrogram.enums import ButtonStyle
+
     button = InlineKeyboardMarkup([[
-        InlineKeyboardButton(btn_text, url=f"https://t.me/{context.bot.username}?start=rules_{chat.id}", style=ButtonStyle.PRIMARY)
+        InlineKeyboardButton(btn_text, url=f"https://t.me/{context.bot.username}?start=rules_{chat.id}")
     ]])
     
     await update.effective_message.reply_text(
@@ -199,7 +198,7 @@ async def send_rules_private_pyro(user_id: int, chat_id: int):
     buttons = None
     if keyboard_data and 'inline_keyboard' in keyboard_data:
         buttons = InlineKeyboardMarkup([
-            [InlineKeyboardButton(btn['text'], url=btn['url'], style=ButtonStyle.SUCCESS) for btn in row]
+            [InlineKeyboardButton(btn['text'], url=btn['url']) for btn in row]
             for row in keyboard_data['inline_keyboard']
         ])
     
