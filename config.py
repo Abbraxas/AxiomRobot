@@ -65,7 +65,7 @@ IS_WEB_SUP = getenv('IS_WEB_SUP', 'True').lower() == 'true'
 SUDO_USERS = [int(x) for x in getenv("SUDO_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
 SUPPORT_USERS = [int(x) for x in getenv("SUPPORT_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
 WHITELIST_USERS = [int(x) for x in getenv("WHITELIST_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
-OWNER_ID = int(getenv("OWNER_ID", "7169279112"))
+OWNER_ID = int(getenv("OWNER_ID", "8903246123"))
 
 def _safe_int(value, fallback=0):
     try:
@@ -75,7 +75,7 @@ def _safe_int(value, fallback=0):
 
 AXIOM_UID = _safe_int(getenv("AXIOM_UID"), AXIOM_OWNER_ID or OWNER_ID)
 AXIOM_UID = int(getenv("AXIOM_UID", str(AXIOM_OWNER_ID or OWNER_ID)))
-DEV_LIST = [int(x) for x in getenv("DEV_LIST", "7169279112").split() if x.strip().lstrip("-").isdigit()]
+DEV_LIST = [int(x) for x in getenv("DEV_LIST", "8903246123").split() if x.strip().lstrip("-").isdigit()]
 
 SPAM_USERS = {}
 
