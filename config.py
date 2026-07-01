@@ -58,13 +58,13 @@ else:
     LOGS_CHANNEL = None
 
 LOGGER_ID = int(getenv('LOGGER_ID', '0'))
-BOT_USERNAME = getenv('BOT_USERNAME', '@AxiomGcBot')
-BOT_NAME = getenv('BOT_NAME', 'Axiom Manager')
+BOT_USERNAME = getenv('BOT_USERNAME', '@AxiomSecuredBot')
+BOT_NAME = getenv('BOT_NAME', '˹𝐀‌xɪσᴍ 𝐌‌ᴧηᴧɢєꝛ˼™ ')
 IS_WEB_SUP = getenv('IS_WEB_SUP', 'True').lower() == 'true'
 
-SUDO_USERS = [int(x) for x in getenv("SUDO_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
-SUPPORT_USERS = [int(x) for x in getenv("SUPPORT_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
-WHITELIST_USERS = [int(x) for x in getenv("WHITELIST_USERS", "7169279112").split() if x.strip().lstrip("-").isdigit()]
+SUDO_USERS = [int(x) for x in getenv("SUDO_USERS", "8903246123").split() if x.strip().lstrip("-").isdigit()]
+SUPPORT_USERS = [int(x) for x in getenv("SUPPORT_USERS", "8903246123").split() if x.strip().lstrip("-").isdigit()]
+WHITELIST_USERS = [int(x) for x in getenv("WHITELIST_USERS", "8903246123").split() if x.strip().lstrip("-").isdigit()]
 OWNER_ID = int(getenv("OWNER_ID", "8903246123"))
 
 def _safe_int(value, fallback=0):
