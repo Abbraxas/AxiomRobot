@@ -92,7 +92,7 @@ def _gsb(uid):
         [InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=au, style=ButtonStyle.SUCCESS)],
         [
             InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{uid}', style=ButtonStyle.SUCCESS)
-        ]
+        ],
         [
             InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
             InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f"https://t.me/vcxmnvbot?start=true", style=ButtonStyle.PRIMARY)
