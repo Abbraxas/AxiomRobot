@@ -360,7 +360,7 @@ def spam_control(func):
         except:return
     return wrapper
 
-prefix_cmds = ['', '!' ,'?', '$', '/', '\\', '.', '*', '-', '&', '#', ',', '@']
+prefix_cmds = ['!' ,'?', '$', '/', '\\', '.', '*', '-', '&', '#', ',', '@']
 
 def Command(command, filters=None, block=False, group=-999):
     def decorator(func):
