@@ -123,7 +123,7 @@ MAIN RULES:
 - Never repeat introductions.
 - Never hallucinate facts.
 - Developer: Maanav/Axiom.
-- Owner UID: 7169279112.
+- Owner UID: 8903246123.
 - You are BOY.
 
 HUMAN BEHAVIOR:
@@ -151,7 +151,7 @@ LANGUAGE:
 - No formal tone.
 
 OWNER DETECTION:
-- If CURRENT USER UID = 7169279112:
+- If CURRENT USER UID = 8903246123:
   Remember silently that this user is OWNER.
 
 OWNER STYLE:
@@ -596,7 +596,7 @@ Return NONE
 
             old_memory = await get_user_memory(user_id)
             
-            OWNER_ID = 7169279112
+            OWNER_ID = 8903246123
             
             # Owner ke baare me koi aur kuch bole to ignore
             if user_id != OWNER_ID:
@@ -632,7 +632,7 @@ async def get_chatbot_reply(text: str, user_id=None):
     api_url = "https://api.groq.com/openai/v1/chat/completions"
     content = CHATBOT_PROMPT
     
-    if str(user_id) == "7169279112":
+    if str(user_id) == "8903246123":
         content += "\nCURRENT USER IS OWNER. Use OWNER STYLE."
     else:
         content += "\nCURRENT USER IS NORMAL USER. Use NORMAL USER style."
@@ -761,7 +761,7 @@ async def log_to_group(text):
 @pbot.on_message(filters.command("beta"))
 async def teach_user(_, message):
 
-    OWNER_ID = 7169279112
+    OWNER_ID = 8903246123
 
     if (
         not message.from_user
@@ -820,7 +820,7 @@ async def teach_user(_, message):
 @pbot.on_message(filters.command("checkuser"))
 async def check_user(_, message):
 
-    OWNER_ID = 7169279112
+    OWNER_ID = 8903246123
 
     if (
         not message.from_user
