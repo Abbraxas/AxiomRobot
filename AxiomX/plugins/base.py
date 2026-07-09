@@ -95,7 +95,7 @@ def _gsb(uid):
         ],
         [
             InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
-            InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f"https://t.me/ScarletCloneBot?start=true", style=ButtonStyle.PRIMARY)
+            InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f"https://t.me/ScarletCloneBot?start=_tgr_Bi7pSmhjMTgy", style=ButtonStyle.PRIMARY)
         ], 
         [
             InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=uu, style=ButtonStyle.PRIMARY), 
