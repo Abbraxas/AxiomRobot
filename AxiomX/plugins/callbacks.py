@@ -319,7 +319,7 @@ async def back_to_start_callback(client, query):
         [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
         [ptypes.InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)],
         [ptypes.InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.PRIMARY),
-         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f'https://t.me/vcXmnvbot?start=true', style=ButtonStyle.SUCCESS)],
+         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f'https://t.me/ScarletCloneBot?start=true', style=ButtonStyle.SUCCESS)],
          [ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
          ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)]
     ]
