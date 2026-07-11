@@ -57,21 +57,25 @@ async def get_join_request_keyboard(chat_id: int):
 @pbot.on_message(filters.command("request", prefixes=prefix_cmds) & filters.group & ~filters.forwarded, group=-321)
 async def request_toggle_cmd(_, message: Message):
     if not await is_user_admin(message.chat.id, message.from_user.id):
-        return await message.reply(font("❌ You must be an admin with 'Add Users' permission to use this command."))
+        return await message.reply(font("🚫 Only administrators with invite permission can use this feature."))
 
     if len(message.command) > 1:
         arg = message.command[1].lower()
         if arg in ["enable", "on"]:
             await toggle_request(message.chat.id, True)
-            return await message.reply(font("✅ Join Request Notifications <b>Enabled</b>."), reply_markup=await get_join_request_keyboard(message.chat.id), parse_mode=ParseMode.HTML)
+            return await message.reply(font("🟢 <b>Request Alerts Activated.</b>"), reply_markup=await get_join_request_keyboard(message.chat.id), parse_mode=ParseMode.HTML)
         elif arg in ["disable", "off"]:
             await toggle_request(message.chat.id, False)
-            return await message.reply(font("❌ Join Request Notifications <b>Disabled</b>."), reply_markup=await get_join_request_keyboard(message.chat.id), parse_mode=ParseMode.HTML)
+            return await message.reply(font("🔴 <b>Request Alerts Deactivated.</b>"), reply_markup=await get_join_request_keyboard(message.chat.id), parse_mode=ParseMode.HTML)
 
     enabled = await is_request_enabled(message.chat.id)
     status = "Enabled" if enabled else "Disabled"
     await message.reply(
-        font(f"📝 <b>Join Request Status:</b> {status}\n\nClick the button below to toggle."),
+        font(
+            f"⚙️ <b>Request Gateway</b>\n\n"
+            f"📌 <b>Current State :</b> {status}\n\n"
+            f"🔄 Tap the control below to switch the request system."
+        ),
         reply_markup=await get_join_request_keyboard(message.chat.id),
         parse_mode=ParseMode.HTML
     )
@@ -107,17 +111,18 @@ async def join_request_handler(_, req: ChatJoinRequest):
     full_name = user.first_name or "Unknown"
     username = f"@{user.username}" if user.username else "N/A"
 
-    text = (
-        f"📥 <b>New Join Request</b>\n\n"
-        f"👤 <b>Name:</b> <a href='tg://user?id={user.id}'>{html.escape(full_name)}</a>\n"
-        f"🆔 <b>ID:</b> <code>{user.id}</code>\n"
-        f"🔗 <b>Username:</b> {html.escape(username)}"
+    text = font(
+        f"📨 <b>Access Request Received</b>\n\n"
+        f"👤 <b>Applicant :</b> <a href='tg://user?id={user.id}'>{html.escape(full_name)}</a>\n"
+        f"🆔 <b>Identity :</b> <code>{user.id}</code>\n"
+        f"🌐 <b>Handle :</b> {html.escape(username)}\n\n"
+        f"⚡ <i>Review this request and choose an action below.</i>"
     )
 
     keyboard = InlineKeyboardMarkup([
         [
-            InlineKeyboardButton(font("✅ Approve"), callback_data=f"approve|{chat_id}|{user.id}", style=ButtonStyle.SUCCESS),
-            InlineKeyboardButton(font("❌ Decline"), callback_data=f"decline|{chat_id}|{user.id}", style=ButtonStyle.DANGER)
+            InlineKeyboardButton(font("🛡️ Verify"), callback_data=f"approve|{chat_id}|{user.id}", style=ButtonStyle.SUCCESS),
+            InlineKeyboardButton(font("⛔ Reject"), callback_data=f"decline|{chat_id}|{user.id}", style=ButtonStyle.DANGER)
         ]
     ])
 
@@ -138,21 +143,29 @@ async def callback_join_action(_, cb: CallbackQuery):
     clicker_id = cb.from_user.id
 
     if not await is_user_admin(chat_id, clicker_id):
-        return await cb.answer(font("❌ Only admins with 'Add Users' permission can process requests."), show_alert=True)
+        return await cb.answer(font("🚫 Administrative invite permission is required to review requests."), show_alert=True)
 
     try:
         if action == "approve":
             await pbot.approve_chat_join_request(chat_id, user_id)
             await cb.message.edit_text(
-                f"✅ <b>Approved</b> by <a href='tg://user?id={clicker_id}'>{html.escape(cb.from_user.first_name)}</a>\n"
-                f"👤 <b>User ID:</b> <code>{user_id}</code>",
+                font(
+                    f"🟢 <b>Access Granted</b>\n\n"
+                    f"👮 <b>Handled By :</b> <a href='tg://user?id={clicker_id}'>{html.escape(cb.from_user.first_name)}</a>\n"
+                    f"🆔 <b>Member ID :</b> <code>{user_id}</code>\n\n"
+                    f"✨ <i>The request has been accepted successfully.</i>"
+                ),
                 parse_mode=ParseMode.HTML
             )
         else:
             await pbot.decline_chat_join_request(chat_id, user_id)
             await cb.message.edit_text(
-                f"❌ <b>Declined</b> by <a href='tg://user?id={clicker_id}'>{html.escape(cb.from_user.first_name)}</a>\n"
-                f"👤 <b>User ID:</b> <code>{user_id}</code>",
+                font(
+                    f"🔴 <b>Access Rejected</b>\n\n"
+                    f"👮 <b>Handled By :</b> <a href='tg://user?id={clicker_id}'>{html.escape(cb.from_user.first_name)}</a>\n"
+                    f"🆔 <b>Member ID :</b> <code>{user_id}</code>\n\n"
+                    f"⚠️ <i>The request has been declined.</i>"
+                ),
                 parse_mode=ParseMode.HTML
             )
 
@@ -164,12 +177,12 @@ async def callback_join_action(_, cb: CallbackQuery):
                     await pbot.delete_messages(chat_id, msg_id)
                 except Exception:
                     pass
-            return await cb.answer(font("ℹ️ User already in group. Message deleted."), show_alert=True)
+            return await cb.answer(font("ℹ️ Member is already inside the community. Request card removed."), show_alert=True)
         else:
-            return await cb.answer(font("❌ Failed to process the request."), show_alert=True)
+            return await cb.answer(font("⚠️ Unable to complete the selected action."), show_alert=True)
 
     JOIN_REQUEST_MESSAGES.pop((chat_id, user_id), None)
-    await cb.answer(font("✅ Done"))
+    await cb.answer(font("✅ Action Completed"))
 
 @pbot.on_chat_member_updated()
 async def on_member_added(_, update: ChatMemberUpdated):
