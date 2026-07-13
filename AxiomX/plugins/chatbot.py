@@ -35,7 +35,7 @@ __help__ = """
 
 async def is_user_admin(chat_id: int, user_id: int):
     from AxiomX.helpers.decorator import user_admin_cache
-    if chat_id == user_id: # Private chat
+    if chat_id == user_id:
         return True
     if user_id in protected_ids:
         return True
@@ -350,14 +350,7 @@ Remember: These are STYLE EXAMPLES only. Generate your OWN unique responses!
 async def save_chat(user_id, role, text):
     await chat_memory.update_one(
         {"_id": user_id},
-        {
-            "$push": {
-                "messages": {
-                    "role": role,
-                    "content": text
-                }
-            }
-        },
+        {"$push": {"messages": {"role": role, "content": text}}},
         upsert=True
     )
 
@@ -365,37 +358,24 @@ async def get_history(user_id):
     data = await chat_memory.find_one({"_id": user_id})
     if not data:
         return []
-    messages = data.get("messages", [])
-    return messages[-90:]
+    return data.get("messages", [])[-90:]
 
 async def save_user_memory(user_id, memory):
-    await user_memory.update_one(
-        {"_id": user_id},
-        {"$set": {"memory": memory}},
-        upsert=True
-    )
+    await user_memory.update_one({"_id": user_id}, {"$set": {"memory": memory}}, upsert=True)
 
 async def get_user_memory(user_id):
     data = await user_memory.find_one({"_id": user_id})
-    if not data:
-        return ""
-    return data.get("memory", "")
+    return data.get("memory", "") if data else ""
 
 async def save_owner_knowledge(text):
     await owner_knowledge.insert_one({"fact": text})
 
 async def get_owner_knowledge():
-    facts = []
-    async for x in owner_knowledge.find():
-        facts.append(x["fact"])
+    facts = [x["fact"] async for x in owner_knowledge.find()]
     return "\n".join(facts)
 
 async def save_trained_user(user_id, data):
-    await trained_users.update_one(
-        {"_id": int(user_id)},
-        {"$set": data},
-        upsert=True
-    )
+    await trained_users.update_one({"_id": int(user_id)}, {"$set": data}, upsert=True)
 
 async def get_trained_user(user_id):
     return await trained_users.find_one({"_id": int(user_id)})
@@ -406,20 +386,15 @@ async def extract_memory(user_id, text):
             await init_aiohttp_session()
 
         api_key = config.GOOGLE_GEMINI_API_KEY
-        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+        # FIXED MODEL NAME: gemini-1.5-flash-latest
+        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
 
         prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
 Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
 If confidence is low, return exactly the word: NONE"""
 
         data = {
-            "contents": [
-                {
-                    "parts": [
-                        {"text": f"{prompt}\n\nUser text to analyze: {text}"}
-                    ]
-                }
-            ]
+            "contents": [{"parts": [{"text": f"{prompt}\n\nUser text to analyze: {text}"}]}]
         }
 
         async with AxiomX.aiohttpsession.post(api_url, json=data) as resp:
@@ -455,7 +430,8 @@ async def get_chatbot_reply(text: str, user_id=None):
         await init_aiohttp_session()
 
     api_key = config.GOOGLE_GEMINI_API_KEY
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    # FIXED MODEL NAME: gemini-1.5-flash-latest
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
     
     content = CHATBOT_PROMPT
     
@@ -499,13 +475,7 @@ async def get_chatbot_reply(text: str, user_id=None):
     """
 
     data = {
-        "contents": [
-            {
-                "parts": [
-                    {"text": full_prompt}
-                ]
-            }
-        ],
+        "contents": [{"parts": [{"text": full_prompt}]}],
         "generationConfig": {
             "temperature": 0.9,
             "topK": 40,
