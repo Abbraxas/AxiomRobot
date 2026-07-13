@@ -387,7 +387,7 @@ async def extract_memory(user_id, text):
 
         api_key = config.GOOGLE_GEMINI_API_KEY
         # FIXED MODEL NAME: gemini-1.5-flash-latest
-        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
+        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={api_key}"
 
         prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
 Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
@@ -431,7 +431,7 @@ async def get_chatbot_reply(text: str, user_id=None):
 
     api_key = config.GOOGLE_GEMINI_API_KEY
     # FIXED MODEL NAME: gemini-1.5-flash-latest
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key={api_key}"
     
     content = CHATBOT_PROMPT
     
