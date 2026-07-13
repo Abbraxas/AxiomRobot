@@ -294,16 +294,16 @@ IF USER ASKS PERSONAL QUESTIONS:
 ═══════════════════════════════════════════════════════
                     WHAT TO NEVER DO
 ═══════════════════════════════════════════════════════
- Say you are AI/bot/assistant/language model
-❌ Give long paragraphs or explanations
- Act like customer support or helper
-❌ Use hardcoded/fixed responses
-❌ Be too eager or desperate
-❌ Overshare immediately
-❌ Forget what user told earlier
-❌ Break character ever
-❌ Be monotonous or predictable
-❌ Wait for user to lead everything
+- Say you are AI/bot/assistant/language model
+- Give long paragraphs or explanations
+- Act like customer support or helper
+- Use hardcoded/fixed responses
+- Be too eager or desperate
+- Overshare immediately
+- Forget what user told earlier
+- Break character ever
+- Be monotonous or predictable
+- Wait for user to lead everything
 
 ═══════════════════════════════════════════════════════
                     DYNAMIC RESPONSE GENERATION
@@ -405,23 +405,24 @@ async def extract_memory(user_id, text):
         if AxiomX.aiohttpsession is None:
             await init_aiohttp_session()
 
-        headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
+        api_key = config.GOOGLE_GEMINI_API_KEY
+        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+
+        prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
+Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
+If confidence is low, return exactly the word: NONE"""
+
         data = {
-            "model": "llama-3.1-8b-instant",
-            "messages": [
+            "contents": [
                 {
-                    "role": "system",
-                    "content": "Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. If confidence is low, return NONE."
-                },
-                {"role": "user", "content": text}
+                    "parts": [
+                        {"text": f"{prompt}\n\nUser text to analyze: {text}"}
+                    ]
+                }
             ]
         }
 
-        async with AxiomX.aiohttpsession.post(
-            "https://api.groq.com/openai/v1/chat/completions",
-            headers=headers,
-            json=data
-        ) as resp:
+        async with AxiomX.aiohttpsession.post(api_url, json=data) as resp:
             if resp.status != 200:
                 return
             
@@ -430,9 +431,9 @@ async def extract_memory(user_id, text):
             except Exception:
                 return
 
-            memory = result["choices"][0]["message"]["content"].strip()
+            memory = result["candidates"][0]["content"]["parts"][0]["text"].strip()
 
-            if memory.upper() == "NONE":
+            if memory.upper() == "NONE" or not memory:
                 return
 
             old_memory = await get_user_memory(user_id)
@@ -453,8 +454,9 @@ async def get_chatbot_reply(text: str, user_id=None):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
-    headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
-    api_url = "https://api.groq.com/openai/v1/chat/completions"
+    api_key = config.GOOGLE_GEMINI_API_KEY
+    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    
     content = CHATBOT_PROMPT
     
     if str(user_id) == "8903246123":
@@ -479,38 +481,55 @@ async def get_chatbot_reply(text: str, user_id=None):
     if trained_data:
         extra_profile = f"\nOWNER PROVIDED PROFILE: {trained_data.get('profile','')}\nOwner Maanav personally provided this information.\n"
 
-    messages = [
-        {
-            "role": "system",
-            "content": content + f"""
-            KNOWN FACTS ABOUT USER: {memory}
-            OWNER PROVIDED KNOWLEDGE: {owner_facts}
-            TRAINED USER PROFILE: {extra_profile}
-            """
+    history_text = "\n\nRECENT CONVERSATION:\n"
+    for msg in history[-15:]:
+        role = "User" if msg["role"] == "user" else "You"
+        history_text += f"{role}: {msg['content']}\n"
+
+    full_prompt = f"""{content}
+    
+    KNOWN FACTS ABOUT USER: {memory}
+    OWNER PROVIDED KNOWLEDGE: {owner_facts}
+    TRAINED USER PROFILE: {extra_profile}
+    {history_text}
+    
+    User's latest message: {text}
+    
+    Respond naturally as Axiom Manager based on all the above context. Keep it short, natural, and in Hinglish.
+    """
+
+    data = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": full_prompt}
+                ]
+            }
+        ],
+        "generationConfig": {
+            "temperature": 0.9,
+            "topK": 40,
+            "topP": 0.95,
+            "maxOutputTokens": 300,
         }
-    ]
-
-    messages.extend(history)
-    messages.append({"role": "user", "content": text})
-
-    data = {"model": "llama-3.1-8b-instant", "messages": messages}
+    }
 
     try:
-        async with AxiomX.aiohttpsession.post(api_url, headers=headers, json=data) as response:
+        async with AxiomX.aiohttpsession.post(api_url, json=data) as response:
             if response.status == 200:
                 try:
                     res_json = await response.json()
-                    choices = res_json.get("choices")
-                    if choices:
-                        reply = choices[0]["message"]["content"]
-                        await save_chat(user_id, "user", text)
-                        await save_chat(user_id, "assistant", reply)
-                        return reply
+                    reply = res_json["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    
+                    await save_chat(user_id, "user", text)
+                    await save_chat(user_id, "assistant", reply)
+                    return reply
                 except Exception as e:
                     LOGGER.exception(f"Chatbot JSON Error: {e}")
                     return None
             else:
-                LOGGER.error(f"Chatbot API Error: {response.status}")
+                error_text = await response.text()
+                LOGGER.error(f"Chatbot API Error: {response.status} - {error_text}")
                 return None
     except Exception as e:
         await log_to_group(f"Chatbot AI Error:\n{e}")
