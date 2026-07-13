@@ -593,4 +593,4 @@ async def chatbot_handler(_, message: Message):
     reply = await get_chatbot_reply(input_text, message.from_user.id if message.from_user else None)
 
     if reply:
-        await message.reply_text(Fonts.smallcap(reply))
+        await message.reply_text(reply)
