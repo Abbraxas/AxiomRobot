@@ -407,7 +407,7 @@ async def extract_memory(user_id, text):
 
         headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}"}
         data = {
-            "model": "llama-3.3-70b-versatile",
+            "model": "llama-3.1-8b-instant",
             "messages": [
                 {
                     "role": "system",
@@ -493,7 +493,7 @@ async def get_chatbot_reply(text: str, user_id=None):
     messages.extend(history)
     messages.append({"role": "user", "content": text})
 
-    data = {"model": "llama-3.3-70b-versatile", "messages": messages}
+    data = {"model": "llama-3.1-8b-instant", "messages": messages}
 
     try:
         async with AxiomX.aiohttpsession.post(api_url, headers=headers, json=data) as response:
