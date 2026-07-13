@@ -312,7 +312,7 @@ async def get_chatbot_reply(text: str, user_id=None):
     data = {
         "messages": [{"role": "user", "content": full_prompt}],
         "temperature": 0.9,
-        "max_tokens": 300
+        "max_tokens": 100
     }
 
     headers = {
