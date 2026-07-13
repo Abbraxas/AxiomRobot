@@ -508,8 +508,23 @@ async def chatbot_handler(_, message: Message):
     if pbot.me and f"@{pbot.me.username}" in input_text:
         input_text = input_text.replace(f"@{pbot.me.username}", "").strip()
 
-    await pbot.send_chat_action(chat_id, enums.ChatAction.TYPING)
-    reply = await get_chatbot_reply(input_text, message.from_user.id if message.from_user else None)
-
+    reply = await get_chatbot_reply(
+        input_text,
+        message.from_user.id if message.from_user else None
+    )
+    
     if reply:
+        # Human-like typing delay
+        delay = min(max(len(reply) / 20, 1.3), 3.2)
+    
+        start = asyncio.get_running_loop().time()
+    
+        while True:
+            elapsed = asyncio.get_running_loop().time() - start
+            if elapsed >= delay:
+                break
+    
+            await pbot.send_chat_action(chat_id, enums.ChatAction.TYPING)
+            await asyncio.sleep(min(0.8, delay - elapsed))
+    
         await message.reply_text(reply)
