@@ -385,19 +385,33 @@ async def extract_memory(user_id, text):
         if AxiomX.aiohttpsession is None:
             await init_aiohttp_session()
 
-        api_key = config.GOOGLE_GEMINI_API_KEY
-        # FIXED MODEL NAME: gemini-1.5-flash-latest
-        api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+        account_id = getattr(config, "CF_ACCOUNT_ID", "")
+        api_token = getattr(config, "CF_API_TOKEN", "")
+        
+        if not account_id or not api_token:
+            return
+
+        api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3-8b-instruct"
 
         prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
 Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
 If confidence is low, return exactly the word: NONE"""
 
         data = {
-            "contents": [{"parts": [{"text": f"{prompt}\n\nUser text to analyze: {text}"}]}]
+            "messages": [
+                {"role": "system", "content": prompt},
+                {"role": "user", "content": text}
+            ],
+            "temperature": 0.1,
+            "max_tokens": 100
         }
 
-        async with AxiomX.aiohttpsession.post(api_url, json=data) as resp:
+        headers = {
+            "Authorization": f"Bearer {api_token}",
+            "Content-Type": "application/json"
+        }
+
+        async with AxiomX.aiohttpsession.post(api_url, headers=headers, json=data) as resp:
             if resp.status != 200:
                 return
             
@@ -406,7 +420,7 @@ If confidence is low, return exactly the word: NONE"""
             except Exception:
                 return
 
-            memory = result["candidates"][0]["content"]["parts"][0]["text"].strip()
+            memory = result["result"]["response"].strip()
 
             if memory.upper() == "NONE" or not memory:
                 return
@@ -429,9 +443,14 @@ async def get_chatbot_reply(text: str, user_id=None):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
-    api_key = config.GOOGLE_GEMINI_API_KEY
-    # FIXED MODEL NAME: gemini-1.5-flash-latest
-    api_url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+    account_id = getattr(config, "CF_ACCOUNT_ID", "")
+    api_token = getattr(config, "CF_API_TOKEN", "")
+    
+    if not account_id or not api_token:
+        LOGGER.error("Cloudflare credentials missing in config.py")
+        return "Config error: CF credentials missing."
+
+    api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3-8b-instruct"
     
     content = CHATBOT_PROMPT
     
@@ -475,21 +494,22 @@ async def get_chatbot_reply(text: str, user_id=None):
     """
 
     data = {
-        "contents": [{"parts": [{"text": full_prompt}]}],
-        "generationConfig": {
-            "temperature": 0.9,
-            "topK": 40,
-            "topP": 0.95,
-            "maxOutputTokens": 300,
-        }
+        "messages": [{"role": "user", "content": full_prompt}],
+        "temperature": 0.9,
+        "max_tokens": 300
+    }
+
+    headers = {
+        "Authorization": f"Bearer {api_token}",
+        "Content-Type": "application/json"
     }
 
     try:
-        async with AxiomX.aiohttpsession.post(api_url, json=data) as response:
+        async with AxiomX.aiohttpsession.post(api_url, headers=headers, json=data) as response:
             if response.status == 200:
                 try:
                     res_json = await response.json()
-                    reply = res_json["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    reply = res_json["result"]["response"].strip()
                     
                     await save_chat(user_id, "user", text)
                     await save_chat(user_id, "assistant", reply)
