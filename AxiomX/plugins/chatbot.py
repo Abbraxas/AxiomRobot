@@ -391,7 +391,7 @@ async def extract_memory(user_id, text):
         if not account_id or not api_token:
             return
 
-        api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3-8b-instruct"
+        api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
 
         prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
 Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
@@ -450,7 +450,7 @@ async def get_chatbot_reply(text: str, user_id=None):
         LOGGER.error("Cloudflare credentials missing in config.py")
         return "Config error: CF credentials missing."
 
-    api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3-8b-instruct"
+    api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
     
     content = CHATBOT_PROMPT
     
