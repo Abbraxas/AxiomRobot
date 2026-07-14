@@ -244,7 +244,7 @@ IMPORTANT
 The user's name is {user_name}. Sometimes address them by their normal first name naturally (not every message, only occasionally when it feels natural in conversation).
 """
 
-async def get_chatbot_reply(text: str):
+async def get_chatbot_reply(text: str, user_name: str = "User"):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
@@ -259,9 +259,12 @@ async def get_chatbot_reply(text: str):
     # Cloudflare API URL
     api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
 
+    # ✅ Prompt mein user_name inject karein
+    formatted_prompt = CHATBOT_PROMPT.format(user_name=user_name)
+
     data = {
         "messages": [
-            {"role": "system", "content": CHATBOT_PROMPT},
+            {"role": "system", "content": formatted_prompt},
             {"role": "user", "content": text}
         ],
         "temperature": 0.85,
@@ -279,7 +282,6 @@ async def get_chatbot_reply(text: str):
             if response.status == 200:
                 try:
                     res_json = await response.json()
-                    # Cloudflare returns response in result.response
                     return res_json["result"]["response"].strip()
                 except Exception as e:
                     print(f"Chatbot JSON Error: {e}")
@@ -324,9 +326,12 @@ async def chatbot_handler(_, message: Message):
     if f"@{pbot.me.username}" in input_text:
         input_text = input_text.replace(f"@{pbot.me.username}", "").strip()
 
+    # ✅ User ka naam extract karein aur function mein pass karein
+    user_name = message.from_user.first_name if message.from_user else "User"
+    
     reply = await get_chatbot_reply(
         input_text,
-        message.from_user.id if message.from_user else None
+        user_name  # ✅ Ab yeh 2nd argument properly handle ho jayega
     )
     
     if reply:
