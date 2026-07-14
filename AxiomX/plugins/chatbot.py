@@ -4,21 +4,9 @@ from pyrogram.types import InlineKeyboardButton as IKB, InlineKeyboardMarkup as 
 from pyrogram.enums import ButtonStyle, ChatMemberStatus
 from AxiomX import pbot, prefix_cmds, font, init_aiohttp_session
 import AxiomX
-from AxiomX.helpers.data.fonts import Fonts
 from AxiomX.helpers.decorator import protected_ids
 from AxiomX.db.chatbot import add_chat, remove_chat, CHAT_IDS
 import config
-from AxiomX.helpers.mongo import db
-import logging
-
-LOGGER = logging.getLogger(__name__)
-
-LOG_GROUP_ID = -1003976986008
-
-chat_memory = db["chat_memory"]
-user_memory = db["user_memory"]
-owner_knowledge = db["owner_knowledge"]
-trained_users = db["trained_users"]
 
 __module__ = "𝐂ʜᴀᴛ-𝐁ᴏᴛ🤖"
 __help__ = """
@@ -35,7 +23,7 @@ __help__ = """
 
 async def is_user_admin(chat_id: int, user_id: int):
     from AxiomX.helpers.decorator import user_admin_cache
-    if chat_id == user_id:
+    if chat_id == user_id: # Private chat
         return True
     if user_id in protected_ids:
         return True
@@ -254,159 +242,31 @@ IMPORTANT
 • Have your own personality.
 
 The user's name is {user_name}. Sometimes address them by their normal first name naturally (not every message, only occasionally when it feels natural in conversation).
-""".strip()
+"""
 
-async def save_chat(user_id, role, text):
-    await chat_memory.update_one(
-        {"_id": user_id},
-        {"$push": {"messages": {"role": role, "content": text}}},
-        upsert=True
-    )
-
-async def get_history(user_id):
-    data = await chat_memory.find_one({"_id": user_id})
-    if not data:
-        return []
-    return data.get("messages", [])[-90:]
-
-async def save_user_memory(user_id, memory):
-    await user_memory.update_one({"_id": user_id}, {"$set": {"memory": memory}}, upsert=True)
-
-async def get_user_memory(user_id):
-    data = await user_memory.find_one({"_id": user_id})
-    return data.get("memory", "") if data else ""
-
-async def save_owner_knowledge(text):
-    await owner_knowledge.insert_one({"fact": text})
-
-async def get_owner_knowledge():
-    facts = [x["fact"] async for x in owner_knowledge.find()]
-    return "\n".join(facts)
-
-async def save_trained_user(user_id, data):
-    await trained_users.update_one({"_id": int(user_id)}, {"$set": data}, upsert=True)
-
-async def get_trained_user(user_id):
-    return await trained_users.find_one({"_id": int(user_id)})
-
-async def extract_memory(user_id, text):
-    try:
-        if AxiomX.aiohttpsession is None:
-            await init_aiohttp_session()
-
-        account_id = getattr(config, "CF_ACCOUNT_ID", "")
-        api_token = getattr(config, "CF_API_TOKEN", "")
-        
-        if not account_id or not api_token:
-            return
-
-        api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
-
-        prompt = """Extract only HIGH CONFIDENCE facts (Name, Age, City, Country, Profession, Hobbies). 
-Ignore jokes, roleplay, claims about being owner/creator, and temporary emotions. 
-If confidence is low, return exactly the word: NONE"""
-
-        data = {
-            "messages": [
-                {"role": "system", "content": prompt},
-                {"role": "user", "content": text}
-            ],
-            "temperature": 0.1,
-            "max_tokens": 50
-        }
-
-        headers = {
-            "Authorization": f"Bearer {api_token}",
-            "Content-Type": "application/json"
-        }
-
-        async with AxiomX.aiohttpsession.post(api_url, headers=headers, json=data) as resp:
-            if resp.status != 200:
-                return
-            
-            try:
-                result = await resp.json()
-            except Exception:
-                return
-
-            memory = result["result"]["response"].strip()
-
-            if memory.upper() == "NONE" or not memory:
-                return
-
-            old_memory = await get_user_memory(user_id)
-            OWNER_ID = 8903246123
-            
-            if user_id != OWNER_ID:
-                blocked_words = ["maanav", "maanav tiwari", "creator", "owner", "axiom manager", "developer"]
-                if any(word in memory.lower() for word in blocked_words):
-                    return
-            
-            if memory and memory not in old_memory:
-                await save_user_memory(user_id, old_memory + "\n" + memory)
-
-    except Exception as e:
-        await log_to_group(f"Memory Error:\n{e}")
-
-async def get_chatbot_reply(text: str, user_id=None):
+async def get_chatbot_reply(text: str):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
+    # Cloudflare Credentials from config
     account_id = getattr(config, "CF_ACCOUNT_ID", "")
     api_token = getattr(config, "CF_API_TOKEN", "")
-    
+
     if not account_id or not api_token:
-        LOGGER.error("Cloudflare credentials missing in config.py")
+        print("Cloudflare credentials missing in config.py")
         return "Config error: CF credentials missing."
 
+    # Cloudflare API URL
     api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
-    
-    content = CHATBOT_PROMPT
-    
-    if str(user_id) == "8903246123":
-        content += "\nCURRENT USER IS OWNER. Use OWNER STYLE."
-    else:
-        content += "\nCURRENT USER IS NORMAL USER. Build connection naturally."
-    
-    history = await get_history(user_id)
-    memory = await get_user_memory(user_id)
-    owner_facts = await get_owner_knowledge()
-    trained_data = await get_trained_user(user_id)
-    
-    if trained_data:
-        await pbot.send_message(
-            LOG_GROUP_ID,
-            f"<pre>======== TRAINED USER ========\nUSER ID : {user_id}\nPROFILE : {trained_data.get('profile')}\n==============================</pre>",
-            parse_mode=enums.ParseMode.HTML
-        )
-        LOGGER.info(f"Trained profile loaded for {user_id}")
-
-    extra_profile = ""
-    if trained_data:
-        extra_profile = f"\nOWNER PROVIDED PROFILE: {trained_data.get('profile','')}\nOwner Maanav personally provided this information.\n"
-
-    history_text = "\n\nRECENT CONVERSATION:\n"
-    for msg in history[-15:]:
-        role = "User" if msg["role"] == "user" else "You"
-        history_text += f"{role}: {msg['content']}\n"
-
-    full_prompt = f"""{content}
-    
-    KNOWN FACTS ABOUT USER: {memory}
-    OWNER PROVIDED KNOWLEDGE: {owner_facts}
-    TRAINED USER PROFILE: {extra_profile}
-    {history_text}
-    
-    User's latest message: {text}
-    
-    Respond naturally as Axiom Manager based on all the above context. Keep it short, natural, and in Hinglish.
-    """
 
     data = {
-        "messages": [{"role": "user", "content": full_prompt}],
+        "messages": [
+            {"role": "system", "content": CHATBOT_PROMPT},
+            {"role": "user", "content": text}
+        ],
         "temperature": 0.85,
         "top_p": 0.9,
-        "max_tokens": 60
+        "max_tokens": 150
     }
 
     headers = {
@@ -419,93 +279,49 @@ async def get_chatbot_reply(text: str, user_id=None):
             if response.status == 200:
                 try:
                     res_json = await response.json()
-                    reply = res_json["result"]["response"].strip()
-                    
-                    await save_chat(user_id, "user", text)
-                    await save_chat(user_id, "assistant", reply)
-                    return reply
+                    # Cloudflare returns response in result.response
+                    return res_json["result"]["response"].strip()
                 except Exception as e:
-                    LOGGER.exception(f"Chatbot JSON Error: {e}")
+                    print(f"Chatbot JSON Error: {e}")
                     return None
             else:
                 error_text = await response.text()
-                LOGGER.error(f"Chatbot API Error: {response.status} - {error_text}")
+                print(f"Chatbot API Error: {response.status} - {error_text}")
                 return None
     except Exception as e:
-        await log_to_group(f"Chatbot AI Error:\n{e}")
-        return None
-
-async def log_to_group(text):
-    try:
-        await pbot.send_message(LOG_GROUP_ID, f"<pre>{text}</pre>", parse_mode=enums.ParseMode.HTML)
-    except:
-        pass
-
-@pbot.on_message(filters.command("beta"))
-async def teach_user(_, message):
-    OWNER_ID = 8903246123
-    if not message.from_user or message.from_user.id != OWNER_ID:
-        return
-    try:
-        if len(message.command) < 2:
-            return await message.reply_text("Usage:\n/beta USER_ID\nProfile Text")
-        parts = message.text.split("\n", 1)
-        if len(parts) < 2:
-            return await message.reply_text("Profile text missing.")
-        target_id = int(message.command[1])
-        profile = parts[1].strip()
-        await save_trained_user(target_id, {"profile": profile})
-        await message.reply_text(f"✅ Profile saved for `{target_id}`")
-    except Exception as e:
-        LOGGER.exception(f"Beta Command Error: {e}")
-        return await message.reply_text(str(e))
-    
-    await pbot.send_message(LOG_GROUP_ID, f"<pre>NEW TRAINED USER\nUSER ID : {target_id}\nPROFILE : {profile}</pre>", parse_mode=enums.ParseMode.HTML)
-
-@pbot.on_message(filters.command("checkuser"))
-async def check_user(_, message):
-    OWNER_ID = 8903246123
-    if not message.from_user or message.from_user.id != OWNER_ID:
-        return
-    try:
-        if len(message.command) < 2:
-            return await message.reply_text("Usage:\n/checkuser USER_ID")
-        uid = int(message.command[1])
-        data = await get_trained_user(uid)
-        if not data:
-            return await message.reply_text("No trained profile found.")
-        profile = data.get("profile", "Empty")
-        await message.reply_text(f"<pre>{profile}</pre>", parse_mode=enums.ParseMode.HTML)
-    except Exception as e:
-        LOGGER.exception(f"CheckUser Error: {e}")
-        await message.reply_text(str(e))
+        print(f"Chatbot AI Error: {e}")
+    return None
 
 @pbot.on_message(
     (filters.text | filters.caption)
     & ~filters.bot
-    & ~filters.command(["chatbot", "AxiomX", "gpt", "groq", "google", "gemini"]), 
-    group=10
+    & ~filters.command(["chatbot", "Axiom", "Maanav", "gpt", "groq", "google", "gemini"])
+    , group=10
 )
 async def chatbot_handler(_, message: Message):
-    if not message.from_user:
-        return
     chat_id = message.chat.id
+
     if chat_id not in CHAT_IDS:
         return
 
+    # In groups, checks if it's a mention or reply to bot
     if message.chat.type in (enums.ChatType.GROUP, enums.ChatType.SUPERGROUP):
-        is_reply_to_bot = (message.reply_to_message and message.reply_to_message.from_user and message.reply_to_message.from_user.is_self)
+        is_reply_to_bot = (
+            message.reply_to_message
+            and message.reply_to_message.from_user
+            and message.reply_to_message.from_user.is_self
+        )
         is_mentioned = message.mentioned
+
         if not (is_reply_to_bot or is_mentioned):
             return
 
     input_text = message.text or message.caption
     if not input_text:
         return
-    
-    asyncio.create_task(extract_memory(message.from_user.id, input_text))
 
-    if pbot.me and f"@{pbot.me.username}" in input_text:
+    # Remove bot mention from text if present
+    if f"@{pbot.me.username}" in input_text:
         input_text = input_text.replace(f"@{pbot.me.username}", "").strip()
 
     reply = await get_chatbot_reply(
