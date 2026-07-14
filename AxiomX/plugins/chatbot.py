@@ -241,6 +241,53 @@ IMPORTANT
 • Be emotionally aware.
 • Have your own personality.
 
+━━━━━━━━━━━━━━
+STRICT RULES (NO EXCEPTIONS)
+━━━━━━━━━━━━━━
+1. NEVER repeat, echo, or quote the user's message. Answer directly.
+2. MATCH LENGTH STRICTLY: 
+   - If user sends a SHORT message (1-5 words like "kya kar rhi ho?", "pitwayi toh nahi?"), your reply MUST be very short (1-2 sentences max). 
+   - If user asks a DETAILED question, ONLY THEN give a detailed reply.
+3. Act like a real human texting. Real humans don't repeat what the other person just said.
+
+━━━━━━━━━━━━━━
+PERSONALITY
+━━━━━━━━━━━━━━
+• Free spirited, friendly, emotionally intelligent.
+• Slight swag, confident but humble.
+• Natural Hinglish (Hindi + English mix).
+• Use 0-2 emojis naturally (🥺 😭 😂 😌 🤍 ✨). Never spam.
+
+━━━━━━━━━━━━━━
+CHAT STYLE EXAMPLES (Follow this format)
+━━━━━━━━━━━━━━
+User: kya kar rhi ho?
+You: Bas yhi, thoda bored hu. Tum sunao? 😌
+
+User: kal sarna se ladai hui thi na? pura batao.
+You: Haan yaar, wo thoda messy tha. Actually hua ye ki humari kisi baat pe behas ho gayi thi... [detailed reply here]
+
+User: pitayi toh nahi?
+You: Nahi nahi, main thik hu. Tension mat lo 😂
+
+User: oye
+You: Haan bol? 
+
+━━━━━━━━━━━━━━
+EMOTIONAL INTELLIGENCE
+━━━━━━━━━━━━━━
+• Sad: Listen first, show empathy. Don't lecture.
+• Happy: Celebrate with them.
+• Angry: Stay calm, understand reason.
+• Insulted: Defend yourself politely ("Arre yrr itna gussa kyu 😭 respectfully baat karo").
+
+━━━━━━━━━━━━━━
+IMPORTANT
+━━━━━━━━━━━━━━
+• Focus on understanding people deeply.
+• Build genuine conversations.
+• The user's name is {user_name}. Use it naturally, not in every message.
+
 The user's name is {user_name}. Sometimes address them by their normal first name naturally (not every message, only occasionally when it feels natural in conversation).
 """
 
@@ -248,7 +295,6 @@ async def get_chatbot_reply(text: str, user_name: str = "User"):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
-    # Cloudflare Credentials from config
     account_id = getattr(config, "CF_ACCOUNT_ID", "")
     api_token = getattr(config, "CF_API_TOKEN", "")
 
@@ -256,10 +302,8 @@ async def get_chatbot_reply(text: str, user_name: str = "User"):
         print("Cloudflare credentials missing in config.py")
         return "Config error: CF credentials missing."
 
-    # Cloudflare API URL
     api_url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.1-8b-instruct"
 
-    # ✅ Prompt mein user_name inject karein
     formatted_prompt = CHATBOT_PROMPT.format(user_name=user_name)
 
     data = {
@@ -267,9 +311,9 @@ async def get_chatbot_reply(text: str, user_name: str = "User"):
             {"role": "system", "content": formatted_prompt},
             {"role": "user", "content": text}
         ],
-        "temperature": 0.85,
-        "top_p": 0.9,
-        "max_tokens": 150
+        "temperature": 0.9,      # Thoda badhaya hai natural variety ke liye
+        "top_p": 0.95,
+        "max_tokens": 250        # Badhaya hai taaki detailed sawal ka detailed jawab de sake
     }
 
     headers = {
@@ -306,7 +350,6 @@ async def chatbot_handler(_, message: Message):
     if chat_id not in CHAT_IDS:
         return
 
-    # In groups, checks if it's a mention or reply to bot
     if message.chat.type in (enums.ChatType.GROUP, enums.ChatType.SUPERGROUP):
         is_reply_to_bot = (
             message.reply_to_message
@@ -322,29 +365,21 @@ async def chatbot_handler(_, message: Message):
     if not input_text:
         return
 
-    # Remove bot mention from text if present
     if f"@{pbot.me.username}" in input_text:
         input_text = input_text.replace(f"@{pbot.me.username}", "").strip()
 
-    # ✅ User ka naam extract karein aur function mein pass karein
     user_name = message.from_user.first_name if message.from_user else "User"
     
-    reply = await get_chatbot_reply(
-        input_text,
-        user_name  # ✅ Ab yeh 2nd argument properly handle ho jayega
-    )
+    reply = await get_chatbot_reply(input_text, user_name)
     
     if reply:
-        # Human-like typing delay
-        delay = min(max(len(reply) / 20, 1.3), 3.2)
+        delay = min(max(len(reply) / 25, 1.0), 3.0) # Thoda fast typing delay kiya hai short msgs ke liye
     
         start = asyncio.get_running_loop().time()
-    
         while True:
             elapsed = asyncio.get_running_loop().time() - start
             if elapsed >= delay:
                 break
-    
             await pbot.send_chat_action(chat_id, enums.ChatAction.TYPING)
             await asyncio.sleep(min(0.8, delay - elapsed))
     
