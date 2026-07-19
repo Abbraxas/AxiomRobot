@@ -99,8 +99,27 @@ def _text_with_entities_as_html(message):
 @spam_control
 async def filter_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = update.effective_message
+
+    if not message:
+        return
+    
+    if message.sender_chat:
+        return
+    
+    if message.from_user is None:
+        return
+    
+    if message.from_user.is_bot:
+        return
+    
+    if getattr(message, "is_automatic_forward", False):
+        return
+
     chat_id = message.chat.id
     text = (message.text or message.caption or "").lower()
+
+    if not text:
+        return
     
     chat_filters = await get_filters(chat_id)
     if not chat_filters:
