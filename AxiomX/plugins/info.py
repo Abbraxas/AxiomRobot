@@ -47,19 +47,27 @@ sudo_cache = TTLCache(maxsize=1, ttl=2)
 support_cache = TTLCache(maxsize=1, ttl=2)
 whitelist_cache = TTLCache(maxsize=1, ttl=2)
 
+async def delete_message_after_delay(message, delay: int = 15):
+    """Delete a message after specified delay"""
+    await asyncio.sleep(delay)
+    try:
+        await message.delete()
+    except Exception as e:
+        logger.debug(f"Failed to delete message after delay: {e}")
+
 async def get_status_text(user_id: int) -> str:
     if user_id == config.OWNER_ID:
         return "👑 𝐎‌ᴡηєꝛ"
     
     if hasattr(config, "DEV_LIST") and user_id in config.DEV_LIST:
-        return "👨‍💻 𝐃‌єᴠєʟσᴘєꝛ  ⭐"
+        return "👨‍💻 ‌єᴠєʟσєꝛ  ⭐"
     
     if 'sudo' not in sudo_cache:
         db_sudo_users = await get_all_sudo_users()
         config_sudo_users = getattr(config, "SUDO_USERS", [])
         sudo_cache['sudo'] = set(db_sudo_users) | set(config_sudo_users)
     if user_id in sudo_cache['sudo']:
-        return "⚡ 𝐒‌υᴅσ 𝐔‌sєꝛ"
+        return "⚡ 𝐒‌υᴅσ ‌sєꝛ"
     
     if 'support' not in support_cache:
         db_support_users = await get_all_support_users()
@@ -153,7 +161,7 @@ def build_chat_info_text(chat: Chat) -> str:
     if chat.type == constants.ChatType.CHANNEL:
         chat_type = "𝐂‌ʜᴧηηєʟ"
     elif chat.type == constants.ChatType.GROUP:
-        chat_type = "𝐆‌ꝛσυᴘ"
+        chat_type = "‌ꝛσυᴘ"
     elif chat.type == constants.ChatType.SUPERGROUP:
         chat_type = "𝐒‌υᴘєꝛɢꝛσυᴘ"
     
@@ -164,8 +172,8 @@ def build_chat_info_text(chat: Chat) -> str:
     
     text = (
         f"<b>🔍 Sʜσᴡɪηɢ {chat_type}'s 𝐏‌ꝛσғɪʟє 𝐈‌ηғσ 📋</b>\n"
-        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•</b>\n"
-        f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ɪᴛʟє:</b> <b>{safe_escape(title)}</b>\n"
+        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅  ⋅ ─•</b>\n"
+        f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ᴛʟє:</b> <b>{safe_escape(title)}</b>\n"
     )
     
     if username:
@@ -176,22 +184,22 @@ def build_chat_info_text(chat: Chat) -> str:
     if chat.type == constants.ChatType.SUPERGROUP:
         text += f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ʏᴘє :</b> <b>𝐒‌υᴘєꝛɢꝛσυᴘ</b>\n"
     elif chat.type == constants.ChatType.GROUP:
-        text += f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ʏᴘє :</b> <b>𝐆‌ꝛσυᴘ</b>\n"
+        text += f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ᴘє :</b> <b>‌ꝛσυᴘ</b>\n"
     elif chat.type == constants.ChatType.CHANNEL:
-        text += f"<b>❖ 𝐂‌ʜᴧᴛ 𝐓‌ʏᴘє :</b> <b>𝐂‌ʜᴧηηєʟ</b>\n"
+        text += f"<b>❖ 𝐂‌ʜᴧᴛ ‌ʏᴘє :</b> <b>𝐂‌ʜᴧηηєʟ</b>\n"
     
     if member_count:
         text += f"<b>❖ 𝐓‌σᴛᴧʟ 𝐌‌єϻʙєꝛs:</b> <b>{member_count}</b>\n"
     
     if description:
-        text += f"<b>❖ 𝐃‌єsᴄꝛɪᴘᴛɪση:</b> <code>{safe_escape(description)}</code>\n"
+        text += f"<b>❖ 𝐃‌єsᴄꝛɪᴛɪση:</b> <code>{safe_escape(description)}</code>\n"
     
     if username:
-        text += f"<b>❖ 𝐏‌єꝛϻᴧηєηᴛ 𝐋‌ɪηᴋ:</b> <a href='https://t.me/{username}'>Click Here</a>\n"
+        text += f"<b>❖ 𝐏‌єꝛϻᴧηєηᴛ ‌ɪηᴋ:</b> <a href='https://t.me/{username}'>Click Here</a>\n"
     
     text += (
-        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•</b>\n"
-        "<b>👁 𝐓‌ʜᴧηᴋ 𝐘‌συ ғσꝛ 𝐔‌sɪηɢ 𝐎‌υꝛ 𝐓‌σσʟ ✅</b>"
+        "<b>•─ ⋅ ⋅ ⋅ ───────  • ⋅ ───────  ⋅ ⋅ ─•</b>\n"
+        "<b> 𝐓‌ʜᴧηᴋ 𝐘‌συ ғσꝛ 𝐔‌sɪηɢ 𝐎‌υꝛ ‌σσʟ ✅</b>"
     )
     return text
 
@@ -235,20 +243,23 @@ async def ChatInfo(update, context):
         if chat.photo:
             photo_bytes = await get_photo_bytes(bot, chat.photo.big_file_id)
             if photo_bytes:
-                await m.reply_photo(
+                sent_msg = await m.reply_photo(
                     photo=photo_bytes,
                     caption=text,
                     has_spoiler=True,
                     parse_mode=constants.ParseMode.HTML
                 )
                 await msg.delete()
+                asyncio.create_task(delete_message_after_delay(sent_msg, 15))
                 return
         
         await msg.edit_text(text=text, parse_mode=constants.ParseMode.HTML)
+        asyncio.create_task(delete_message_after_delay(msg, 15))
         
     except Exception as e:
-        await msg.edit_text(f"❌ <b>ERROR:</b> {html.escape(str(e))}", 
+        error_msg = await msg.edit_text(f"❌ <b>ERROR:</b> {html.escape(str(e))}", 
                            parse_mode=constants.ParseMode.HTML)
+        asyncio.create_task(delete_message_after_delay(error_msg if error_msg else msg, 15))
 
 @Command(['user', 'info'])
 @disableable(['user', 'info'])
@@ -282,8 +293,9 @@ async def UserInfo(update, context):
             
     except Exception as e:
         msg = await msg_task
-        await msg.edit_text(f"❌ ERROR: {html.escape(str(e))}", 
+        error_msg = await msg.edit_text(f"❌ ERROR: {html.escape(str(e))}", 
                            parse_mode=constants.ParseMode.HTML)
+        asyncio.create_task(delete_message_after_delay(error_msg, 15))
         return
 
     dc_location = DC_LOCATIONS.get(dc_id, "Unknown")
@@ -298,11 +310,11 @@ async def UserInfo(update, context):
     username = getattr(user, 'username', None)
     
     is_group_context = chat.type in [constants.ChatType.GROUP, constants.ChatType.SUPERGROUP]
-    profile_type = "𝐁‌σᴛ's 𝐏‌ꝛσғɪʟє 𝐈‌ηғσ" if is_bot else "𝐔‌sєꝛ's 𝐏‌ꝛσғɪʟє 𝐈‌ηғσ"
+    profile_type = "𝐁‌σᴛ's 𝐏‌ꝛσғɪʟє 𝐈‌ηғσ" if is_bot else "𝐔‌sєꝛ's 𝐏‌ꝛσғɪє 𝐈‌ηғσ"
     
     text = (
-        f"<b>🔍 Sʜσᴡɪηɢ {profile_type} 📋</b>\n"
-        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•</b>\n"
+        f"<b> Sʜσᴡɪηɢ {profile_type} 📋</b>\n"
+        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅  ⋅ ─•</b>\n"
         f"<b>❖ 𝐅‌υʟʟ 𝐍‌ᴧϻє:</b> <b>{safe_escape(full_name)}</b>\n"
     )
     
@@ -312,20 +324,20 @@ async def UserInfo(update, context):
     text += f"<b>❖ 𝐔‌sєꝛ 𝐈‌𝐃‌:</b> <code>{user.id}</code>\n"
     
     if is_group_context:
-        text += f"<b>❖ 𝐂‌ʜᴧᴛ 𝐈‌𝐃‌:</b> <code>{chat.id}</code>\n"
+        text += f"<b>❖ ‌ʜᴧᴛ 𝐈‌𝐃‌:</b> <code>{chat.id}</code>\n"
     
     if not is_bot:
         text += f"<b>❖ 𝐏‌ꝛєϻɪυϻ 𝐔‌sєꝛ:</b> <b>{premium_status}</b>\n"
     
-    text += f"<b>❖ 𝐃‌ᴧᴛᴧ 𝐂‌єηᴛєꝛ:</b> <b>{dc_location}</b>\n"
+    text += f"<b>❖ 𝐃‌ᴧᴛ 𝐂‌єηᴛє:</b> <b>{dc_location}</b>\n"
     
     if not is_bot:
         text += (
-            f"<b>❖ 𝐂‌ꝛєᴧᴛєᴅ 𝐎‌η:</b> <b>{account_created_str}</b>\n"
+            f"<b> 𝐂‌ꝛєᴧᴛєᴅ 𝐎‌η:</b> <b>{account_created_str}</b>\n"
             f"<b>❖ 𝐀‌ᴄᴄσυηᴛ 𝐀‌ɢє:</b> <b>{account_age}</b>\n"
         )
     
-    text += f"<b>❖ 𝐀‌ᴄᴄσυηᴛ 𝐅‌ꝛσᴢєη:</b> <b>{'Yes' if is_restricted else 'No'}</b>\n"
+    text += f"<b>❖ 𝐀‌ᴄᴄσυηᴛ 𝐅‌ꝛσєη:</b> <b>{'Yes' if is_restricted else 'No'}</b>\n"
     
     status = await get_status_text(user.id)
     
@@ -335,7 +347,7 @@ async def UserInfo(update, context):
             if member.status == constants.ChatMemberStatus.OWNER:
                 status = f"{status} | 👑 𝐆‌ꝛσυᴘ 𝐎‌ᴡηєꝛ" if status else "👑 𝐂‌ʜᴧᴛ 𝐎‌ᴡηєꝛ"
             elif member.status == constants.ChatMemberStatus.ADMINISTRATOR:
-                status = f"{status} | 🛡️ 𝐂‌ʜᴧᴛ 𝐀‌ᴅϻɪη" if status else "🛡️ 𝐂‌ʜᴧᴛ 𝐀‌ᴅϻɪη"
+                status = f"{status} | 🛡️ ‌ʜᴧᴛ 𝐀‌ᴅϻɪη" if status else "🛡️ 𝐂‌ʜᴧᴛ 𝐀‌ᴅϻɪη"
         except:
             pass
 
@@ -354,7 +366,7 @@ async def UserInfo(update, context):
                 last_seen = "Last Week"
             elif str(pyro_user_full.status) == "UserStatus.LAST_MONTH":
                 last_seen = "Last Month"
-        text += f"<b>❖ 𝐋‌ᴧsᴛ Sєєη:</b> <b>{last_seen}</b>\n"
+        text += f"<b>❖ ‌ᴧsᴛ Sєєη:</b> <b>{last_seen}</b>\n"
     except:
         text += f"<b>Users Last Seen:</b> <b>Unknown</b>\n"
 
@@ -363,9 +375,9 @@ async def UserInfo(update, context):
         text += f"<b>❖ 𝐁‌ɪσ:</b> <code>{safe_escape(bio)}</code>\n"
     
     text += (
-        f"<b>❖ 𝐏‌єꝛϻᴧηєηᴛ 𝐋‌ɪηᴋ:</b> <a href='tg://user?id={user.id}'>Click Here</a>\n"
-        "<b>•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•</b>\n"
-        "<b>👁 𝐓‌ʜᴧηᴋ 𝐘‌συ ғσꝛ 𝐔‌sɪηɢ 𝐎‌υꝛ 𝐓‌σσʟ ✅</b>"
+        f"<b>❖ 𝐏‌єꝛᴧηєηᴛ 𝐋‌ɪηᴋ:</b> <a href='tg://user?id={user.id}'>Click Here</a>\n"
+        "<b>•─ ⋅ ⋅  ─────── ⋅ • ⋅ ─────── ⋅  ⋅ ─•</b>\n"
+        "<b>👁 𝐓‌ʜᴧηᴋ ‌συ ғσꝛ ‌sɪηɢ ‌υꝛ 𝐓‌σσʟ ✅</b>"
     )
 
     keyboard = None
@@ -380,25 +392,29 @@ async def UserInfo(update, context):
         
         if photo_bytes:
             try:
-                await message.reply_photo(photo=photo_bytes, caption=text, has_spoiler=True,
+                sent_msg = await message.reply_photo(photo=photo_bytes, caption=text, has_spoiler=True,
                                         parse_mode=constants.ParseMode.HTML, 
                                         reply_markup=keyboard)
                 await msg.delete()
+                asyncio.create_task(delete_message_after_delay(sent_msg, 15))
                 return
             except BadRequest:
                 try:
-                    await message.reply_photo(photo=photo_bytes, caption=text, has_spoiler=True,
+                    sent_msg = await message.reply_photo(photo=photo_bytes, caption=text, has_spoiler=True,
                                             parse_mode=constants.ParseMode.HTML)
                     await msg.delete()
+                    asyncio.create_task(delete_message_after_delay(sent_msg, 15))
                     return
                 except:
                     pass
 
     try:
         await msg.edit_text(text=text, parse_mode=constants.ParseMode.HTML, reply_markup=keyboard)
+        asyncio.create_task(delete_message_after_delay(msg, 15))
     except BadRequest as e:
         if "Button_user_privacy_restricted" in str(e):
             await msg.edit_text(text=text, parse_mode=constants.ParseMode.HTML)
+            asyncio.create_task(delete_message_after_delay(msg, 15))
 
 @Command('id')
 @disableable("id")
@@ -416,17 +432,19 @@ async def _getTelegramID(update, context):
 
             user = await bot.get_chat(user_id)
             text = (f"👤 User: `{user.first_name}`\n"
-                   f"🆔 User ID: `{user.id}`")
+                   f" User ID: `{user.id}`")
 
             try:
                 keyboard = InlineKeyboardMarkup(
                     [[InlineKeyboardButton(font("📢 Mention"), url=f"tg://user?id={user.id}")]]
                 )
-                await message.reply_text(text, parse_mode=constants.ParseMode.MARKDOWN, 
+                sent_msg = await message.reply_text(text, parse_mode=constants.ParseMode.MARKDOWN, 
                                        reply_markup=keyboard)
+                asyncio.create_task(delete_message_after_delay(sent_msg, 15))
             except BadRequest as e:
                 if "Button_user_privacy_restricted" in str(e):
-                    await message.reply_text(text, parse_mode=constants.ParseMode.MARKDOWN)
+                    sent_msg = await message.reply_text(text, parse_mode=constants.ParseMode.MARKDOWN)
+                    asyncio.create_task(delete_message_after_delay(sent_msg, 15))
                 else:
                     raise
         except Exception as e:
@@ -447,10 +465,11 @@ async def _getTelegramID(update, context):
             if getattr(reply.forward_origin, 'sender_user', None):
                 text += f"\n👤 Forward Tg ID: `{reply.forward_origin.sender_user.id}`"
             elif getattr(reply.forward_origin, 'chat', None):
-                text += f"\n📢 Forward Chat ID: `{reply.forward_origin.chat.id}`"
+                text += f"\n Forward Chat ID: `{reply.forward_origin.chat.id}`"
 
         media_type, media_id = get_media_id(reply)
         if media_type and media_id:
             text += f"\n📁 {media_type.capitalize()} ID: `{media_id}`"
 
-    await message.reply_text(text=text, parse_mode=constants.ParseMode.MARKDOWN)
+    sent_msg = await message.reply_text(text=text, parse_mode=constants.ParseMode.MARKDOWN)
+    asyncio.create_task(delete_message_after_delay(sent_msg, 15))
