@@ -325,12 +325,11 @@ async def back_to_start_callback(client, query):
     ]
     caption = (
         f" Heya {mention}!\n\n"
-        f"I am <b>{mention}</b>, an advanced AI-integrated bot designed to manage and protect your groups easily.\n\n"
-        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
+        f"I am <b>{bot_mention}</b>, an advanced AI-integrated bot designed to manage and protect your groups easily.\n\n"
         f"➛ 70+ Multiple Features with AI\n"
         f"➛ Easy to use, All-in-One Bot\n"
-        f"➛ Safest Group Management Bot\n\n"
-        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
+        f"➛ Safest Group Management Bot\n"
+        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n\n"
         f"💡 Hit the <b>/help</b> button below to know my abilities and commands!"
         )
     
