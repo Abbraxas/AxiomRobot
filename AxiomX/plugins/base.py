@@ -435,12 +435,14 @@ async def _handle_start_private(message: Message):
         b = _gsb(uid)
         tx = (
             f"👋 Hey {um}!\n\n"
-            f"I am <b>{bm}</b>, an advanced AI-integrated bot designed to manage and protect your groups easily.\n\n"
-            "✨ <b>Key Features:</b>\n"
-            "• 70+ Multiple Features with AI\n"
-            "• Easy to use, All-in-One Bot\n"
-            "• Safest Group Management Bot\n\n"
-            "💡 Hit the <b>/help</b> button below to know my abilities and commands!"
+            f"I am <b>{bm}</b>, your AI-powered group guardian designed to manage and protect your chats effortlessly.\n\n"
+            f"✨ <b>Core Features:</b>\n"
+            f"• 70+ Advanced AI Modules\n"
+            f"• Smart NSFW & Abuse Detection\n"
+            f"• Intelligent ChatBot & Moderation\n"
+            f"• Complete Group Security Suite\n\n"
+            f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n\n"
+            f"💡 Tap the <b>/help</b> button below to explore my commands!"
         )
         sent = await _sp(cid=message.chat.id, p=getattr(config, "PM_START_IMG", None), c=tx, rm=b, eid=random.choice(SE), has_spoiler=True)
         if not sent:
