@@ -331,7 +331,7 @@ async def back_to_start_callback(client, query):
         f"• Smart NSFW & Abuse Detection\n"
         f"• Intelligent ChatBot & Moderation\n"
         f"• Complete Group Security Suite\n\n"
-        f"━━━━━━━━━━━━━━━━━━━━\n\n"
+        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n\n"
         f"💡 Tap the <b>/help</b> button below to explore my commands!"
     )
     
