@@ -519,7 +519,7 @@ async def show_settings(update: Update, context: ContextTypes.DEFAULT_TYPE):
     # Escape HTML special characters in chat title
     safe_title = html.escape(chat_title)
     
-    text = f"<b>⚙️ ᴀᴠᴀɪʟᴀʙʟᴇ sᴇᴛᴛɪɴɢs ғᴏʀ {safe_title}</b>\n\n💫 ᴄʟɪᴄᴋ ʜᴇʀᴇ ɢᴇᴛ sᴇᴛᴛɪɴɢs ɪɴ ᴘʀɪᴠᴀᴛᴇ..\n\n🎶 ғᴏʀ ᴄʜᴀɴɢᴇ ᴍᴜsɪᴄ ᴘʟᴀʏᴍᴏᴅᴇ\n\n🤖 ᴄʟɪᴄᴋ ʜᴇʀᴇ : /msettings"
+    text = f"<b>⚙️ ᴀᴠᴀɪʟᴀʙʟᴇ sᴇᴛᴛɪɴɢs ғᴏʀ {safe_title}</b>\n\n💫 ᴄʟɪᴄᴋ ʜᴇʀᴇ ɢᴇᴛ sᴇᴛᴛɪɴɢs ɪɴ ᴘʀɪᴠᴀᴛᴇ.."
     
     bot_username = BOT_USERNAME.lstrip('@')
     keyboard = PTBMarkup([[
