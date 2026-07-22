@@ -324,14 +324,16 @@ async def back_to_start_callback(client, query):
          ptypes.InlineKeyboardButton(font('Axiom Support ☏'), url=support_url, style=ButtonStyle.SUCCESS)]
     ]
     caption = (
-        f" Heya {mention}!\n\n"
-        f"I am <b>{bot_mention}</b>, an advanced AI-integrated bot designed to manage and protect your groups easily.\n\n"
-        f"➛ 70+ Multiple Features with AI\n"
-        f"➛ Easy to use, All-in-One Bot\n"
-        f"➛ Safest Group Management Bot\n"
-        f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n\n"
-        f"💡 Hit the <b>/help</b> button below to know my abilities and commands!"
-        )
+        f"👋 Hey {mention}!\n\n"
+        f"I am <b>{bot_mention}</b>, your AI-powered group guardian designed to manage and protect your chats effortlessly.\n\n"
+        f"✨ <b>Core Features:</b>\n"
+        f"• 70+ Advanced AI Modules\n"
+        f"• Smart NSFW & Abuse Detection\n"
+        f"• Intelligent ChatBot & Moderation\n"
+        f"• Complete Group Security Suite\n\n"
+        f"━━━━━━━━━━━━━━━━━━━━\n\n"
+        f"💡 Tap the <b>/help</b> button below to explore my commands!"
+    )
     
     try:
         await query.message.delete()
