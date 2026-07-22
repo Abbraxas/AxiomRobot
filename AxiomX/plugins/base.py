@@ -89,17 +89,17 @@ def _gsb(uid):
     uu = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f"https://t.me/{UPDATE_CHANNEL.lstrip('@')}"
     au = f"https://t.me/{BOT_UN}?startgroup=true"
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=au, style=ButtonStyle.SUCCESS)],
+        [InlineKeyboardButton(font('＋ Integrate In Your Chat  ＋'), url=au, style=ButtonStyle.SUCCESS)],
         [
-            InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{uid}', style=ButtonStyle.SUCCESS)
+            InlineKeyboardButton(font('Help And Commands 🛠️'), callback_data=f'help_{uid}', style=ButtonStyle.SUCCESS)
         ],
         [
-            InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
-            InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f"https://t.me/ScarletCloneBot?start=_tgr_Bi7pSmhjMTgy", style=ButtonStyle.PRIMARY)
+            InlineKeyboardButton(font('OwnerAxiom'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
+            InlineKeyboardButton(font('Axiom Music ♫︎'), url=f"https://t.me/ScarletCloneBot?start=_tgr_Bi7pSmhjMTgy", style=ButtonStyle.PRIMARY)
         ], 
         [
-            InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=uu, style=ButtonStyle.PRIMARY), 
-            InlineKeyboardButton(font('Λxɪσϻ 𝐒‌υᴘᴘσꝛᴛ ☏'), url=su, style=ButtonStyle.PRIMARY)
+            InlineKeyboardButton(font('Axiom Updates ⎘'), url=uu, style=ButtonStyle.PRIMARY), 
+            InlineKeyboardButton(font('Axiom Support ☏'), url=su, style=ButtonStyle.PRIMARY)
         ]
     ])
 
@@ -472,14 +472,14 @@ async def start_group(client: Client, message: Message):
             [
                 [
                     InlineKeyboardButton(
-                        font("❍ᴡηєꝛȺxɪσϻ"),
+                        font("OwnerAxiom"),
                         user_id=config.AXIOM_OWNER_ID,
                         style=ButtonStyle.DANGER
                     )
                 ],
                 [
                     InlineKeyboardButton(
-                        font("＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐍‌єᴡ 𝐂‌ʜᴧᴛ ＋"),
+                        font("＋ Integrate In Other Chats ＋"),
                         url=f"https://t.me/{BOT_UN}?startgroup=true",
                         style=ButtonStyle.SUCCESS
                     )
