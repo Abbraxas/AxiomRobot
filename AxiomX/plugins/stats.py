@@ -121,36 +121,37 @@ async def get_stats_text():
             greetings_chats = max(welcome, goodbye)
         locks_list = results.get("locks_distinct") or []
         locks_count = len(locks_list) if hasattr(locks_list, '__len__') else 0
-        text = [f"**Cᴜʀʀᴇɴᴛ Sᴛᴀᴛs:**\n"]
-        text.append(f"`{(results.get('block_triggers') or 0):,}` ʙʟᴀᴄᴋʟɪsᴛ ᴛʀɪɢɢᴇʀs, ᴀᴄʀᴏss `{(results.get('block_chats') or 0):,}` ᴄʜᴀᴛs.")
-        text.append(f"`{(results.get('chatbot_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ᴄʜᴀᴛʙᴏᴛ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('total_filters') or 0):,}` ғɪʟᴛᴇʀs, ᴀᴄʀᴏss `{(results.get('filter_chats') or 0):,}` ᴄʜᴀᴛs.")
-        text.append(f"`{(results.get('af_files') or 0):,}` ᴀᴜᴛᴏғɪʟᴛᴇʀ ғɪʟᴇs, ᴀᴄʀᴏss `{(results.get('af_chats_count') or 0):,}` ᴄʜᴀᴛs.")
-        text.append(f"`{(results.get('flood_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ᴀɴᴛɪғʟᴏᴏᴅ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('antiraid_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ᴀɴᴛɪʀᴀɪᴅ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('antinsfw_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ᴀɴᴛɪɴsғᴡ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{greetings_chats:,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ɢʀᴇᴇᴛɪɴɢs ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('notes_chats') or 0):,}` ᴄʜᴀᴛs ʜᴀᴠᴇ ɴᴏᴛᴇs sᴇᴛ.")
-        text.append(f"`{(results.get('fsub_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ғᴏʀᴄᴇsᴜʙsᴄʀɪʙᴇ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('translate_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ᴛʀᴀɴsʟᴀᴛɪᴏɴ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{locks_count:,}` ᴄʜᴀᴛs ʜᴀᴠᴇ ʟᴏᴄᴋs sᴇᴛ.")
-        text.append(f"`{(results.get('riddle_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ʀɪᴅᴅʟᴇ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('ignored_users') or 0):,}` ɪɢɴᴏʀᴇᴅ ᴜsᴇʀs.")
-        text.append(f"`{(results.get('afk_users') or 0):,}` ᴀғᴋ ᴜsᴇʀs.")
-        text.append(f"`{(results.get('rules_chats') or 0):,}` ᴄʜᴀᴛs ʜᴀᴠᴇ ʀᴜʟᴇs sᴇᴛ.")
-        text.append(f"`{(results.get('reaction_chats') or 0):,}` ᴄʜᴀᴛs ᴇɴᴀʙʟᴇᴅ ʀᴇᴀᴄᴛɪᴏɴ ғᴇᴀᴛᴜʀᴇ.")
-        text.append(f"`{(results.get('disabled_items') or 0):,}` ᴅɪsᴀʙʟᴇᴅ ɪᴛᴇᴍs, ᴀᴄʀᴏss `{(results.get('disabled_chats') or 0):,}` ᴄʜᴀᴛs.")
+        
+        text = [f"**Current Stats:**\n"]
+        text.append(f"`{(results.get('block_triggers') or 0):,}` blacklist triggers, across `{(results.get('block_chats') or 0):,}` chats.")
+        text.append(f"`{(results.get('chatbot_chats') or 0):,}` chats enabled chatbot feature.")
+        text.append(f"`{(results.get('total_filters') or 0):,}` filters, across `{(results.get('filter_chats') or 0):,}` chats.")
+        text.append(f"`{(results.get('af_files') or 0):,}` autofilter files, across `{(results.get('af_chats_count') or 0):,}` chats.")
+        text.append(f"`{(results.get('flood_chats') or 0):,}` chats enabled antiflood feature.")
+        text.append(f"`{(results.get('antiraid_chats') or 0):,}` chats enabled antiraid feature.")
+        text.append(f"`{(results.get('antinsfw_chats') or 0):,}` chats enabled antinsfw feature.")
+        text.append(f"`{greetings_chats:,}` chats enabled greetings feature.")
+        text.append(f"`{(results.get('notes_chats') or 0):,}` chats have notes set.")
+        text.append(f"`{(results.get('fsub_chats') or 0):,}` chats enabled forcesubscribe feature.")
+        text.append(f"`{(results.get('translate_chats') or 0):,}` chats enabled translation feature.")
+        text.append(f"`{locks_count:,}` chats have locks set.")
+        text.append(f"`{(results.get('riddle_chats') or 0):,}` chats enabled riddle feature.")
+        text.append(f"`{(results.get('ignored_users') or 0):,}` ignored users.")
+        text.append(f"`{(results.get('afk_users') or 0):,}` afk users.")
+        text.append(f"`{(results.get('rules_chats') or 0):,}` chats have rules set.")
+        text.append(f"`{(results.get('reaction_chats') or 0):,}` chats enabled reaction feature.")
+        text.append(f"`{(results.get('disabled_items') or 0):,}` disabled items, across `{(results.get('disabled_chats') or 0):,}` chats.")
         approval_summary = results.get("approval_summary") or "0 approved, 0 chats"
-        text.append(f"`{approval_summary}` ᴀᴘᴘʀᴏᴠᴀʟs.")
-        text.append(f"`{(results.get('users_count') or 0):,}` ᴜsᴇʀs, ᴀᴄʀᴏss `{chats_count:,}` ᴄʜᴀᴛs.")
-        text.append(f"`{len(results.get('active_users') or []):,}` ᴀᴄᴛɪᴠᴇ ʙᴏᴛ ᴜsᴇʀs ɪɴ ᴛʜᴇ ᴘʀɪᴠᴀᴛᴇ.")
-        text.append(f"`{(results.get('total_warns') or 0):,}` ᴏᴠᴇʀᴀʟʟ ᴡᴀʀɴs, ᴀᴄʀᴏss `{(results.get('warn_chats') or 0):,}` ᴄʜᴀᴛs.")
-        text.append(f"`{(results.get('warn_filters') or 0):,}` ᴡᴀʀɴ ғɪʟᴛᴇʀs, ᴀᴄʀᴏss `{(results.get('warn_filter_chats') or 0):,}` ᴄʜᴀᴛs.")
+        text.append(f"`{approval_summary}` approvals.")
+        text.append(f"`{(results.get('users_count') or 0):,}` users, across `{chats_count:,}` chats.")
+        text.append(f"`{len(results.get('active_users') or []):,}` active bot users in the private.")
+        text.append(f"`{(results.get('total_warns') or 0):,}` overall warns, across `{(results.get('warn_chats') or 0):,}` chats.")
+        text.append(f"`{(results.get('warn_filters') or 0):,}` warn filters, across `{(results.get('warn_filter_chats') or 0):,}` chats.")
         ist_time = current_time.strftime("%d/%m/%Y %I:%M:%S %p IST")
-        text.append(f"\n⚡ **Lᴀsᴛ Uᴘᴅᴀᴛᴇᴅ:** `{ist_time}`")
+        text.append(f"\n**Last Updated:** `{ist_time}`")
         return "\n".join(text)
     except Exception as e:
-        return f"**❌ Eʀʀᴏʀ:** `{str(e)}`"
+        return f"**❌ Error:** `{str(e)}`"
 
 @pbot.on_message(filters.command("stats", prefix_cmds), group=-329)
 @no_channel
@@ -161,23 +162,23 @@ async def bot_stats(_, message):
         return await message.reply_text(font("❌ Access denied! Only sudo users can use this."))
     msg = None
     try:
-        msg = await handle_flood_wait(message.reply_text, "**⏳ Lᴏᴀᴅɪɴɢ sᴛᴀᴛs...**", parse_mode=enums.ParseMode.MARKDOWN)
+        msg = await handle_flood_wait(message.reply_text, "**⏳ Loading stats...**", parse_mode=enums.ParseMode.MARKDOWN)
         if not msg:
             return
         text = await get_stats_text()
-        keyboard = InlineKeyboardMarkup([[InlineKeyboardButton(font("✪ Refresh ✪"), callback_data="refresh_stats_cb", style=ButtonStyle.SUCCESS)]])
+        keyboard = InlineKeyboardMarkup([[InlineKeyboardButton(font("Refresh"), callback_data="refresh_stats_cb", style=ButtonStyle.SUCCESS)]])
         await handle_flood_wait(msg.edit_text, text, reply_markup=keyboard, parse_mode=enums.ParseMode.MARKDOWN)
     except FloodWait as e:
         await asyncio.sleep(min(getattr(e, "value", 0), 60))
         try:
             if msg:
-                await handle_flood_wait(msg.edit_text, f"**⏳ Rᴀᴛᴇ ʟɪᴍɪᴛᴇᴅ, ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ {getattr(e,'value',0)} sᴇᴄᴏɴᴅs**", parse_mode=enums.ParseMode.MARKDOWN)
+                await handle_flood_wait(msg.edit_text, f"**⏳ Rate limited, please wait {getattr(e,'value',0)} seconds**", parse_mode=enums.ParseMode.MARKDOWN)
             else:
-                await handle_flood_wait(message.reply_text, f"**⏳ Rᴀᴛᴇ ʟɪᴍɪᴛᴇᴅ, ᴘʟᴇᴀsᴇ ᴡᴀɪᴛ {getattr(e,'value',0)} sᴇᴄᴏɴᴅs**", parse_mode=enums.ParseMode.MARKDOWN)
+                await handle_flood_wait(message.reply_text, f"**⏳ Rate limited, please wait {getattr(e,'value',0)} seconds**", parse_mode=enums.ParseMode.MARKDOWN)
         except:
             pass
     except Exception as e:
-        err = f"**❌ Fᴀɪʟᴇᴅ:** `{str(e)}`"
+        err = f"**❌ Failed:** `{str(e)}`"
         try:
             if msg:
                 await handle_flood_wait(msg.edit_text, err, parse_mode=enums.ParseMode.MARKDOWN)
@@ -192,9 +193,9 @@ async def refresh_stats_cb(_, query):
         return await query.answer(font("❌ Unable to identify user."), show_alert=True)
     if not await is_sudo(query.from_user.id):
         return await query.answer(font("❌ Access denied!"), show_alert=True)
-    temp_kb = InlineKeyboardMarkup([[InlineKeyboardButton(font("✪ Refresh ✪"), callback_data="refresh_stats_cb", style=ButtonStyle.SUCCESS)]])
+    temp_kb = InlineKeyboardMarkup([[InlineKeyboardButton(font("Refresh"), callback_data="refresh_stats_cb", style=ButtonStyle.SUCCESS)]])
     try:
-        await query.message.edit_text(font("⚡ **🖥️ ᴜᴘᴅᴀᴛɪɴɢ ʟᴀᴛᴇꜱᴛ ᴅᴀᴛᴀ...**"), reply_markup=temp_kb, parse_mode=enums.ParseMode.MARKDOWN)
+        await query.message.edit_text(font("**Updating latest data...**"), reply_markup=temp_kb, parse_mode=enums.ParseMode.MARKDOWN)
         text = await get_stats_text()
         await query.edit_message_text(text, reply_markup=temp_kb, parse_mode=enums.ParseMode.MARKDOWN)
         await query.answer(font("✅ Stats refreshed!"), show_alert=False)
@@ -202,6 +203,6 @@ async def refresh_stats_cb(_, query):
         await query.answer(f"⏳ Rate limited! Please wait {getattr(e,'value',0)} seconds", show_alert=True)
     except Exception as e:
         try:
-            await query.message.edit_text(f"**❌ Eʀʀᴏʀ:** `{str(e)}`", parse_mode=enums.ParseMode.MARKDOWN)
+            await query.message.edit_text(f"**❌ Error:** `{str(e)}`", parse_mode=enums.ParseMode.MARKDOWN)
         except:
             await query.answer(font("❌ Refresh failed!"), show_alert=True)
