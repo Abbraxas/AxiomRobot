@@ -103,13 +103,13 @@ def get_or_create_session(session_id: str, user_id: int, page_num: int = 0) -> d
 
 def build_pagination_buttons(page_num: int, total_pages: int, user_id: int) -> list:
     if total_pages <= 1:
-        return [ptypes.InlineKeyboardButton(font('❌𝐂ʟᴏsᴇ'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER)]
+        return [ptypes.InlineKeyboardButton(font('❌Close'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER)]
     if page_num == 0:
-        return [ptypes.InlineKeyboardButton(font('❌𝐂ʟᴏsᴇ'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER), ptypes.InlineKeyboardButton(font('➡️𝐍ᴇxᴛ'), callback_data=f"helpcq_next#{user_id}#{page_num}", style=ButtonStyle.PRIMARY)]
+        return [ptypes.InlineKeyboardButton(font('❌Close'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER), ptypes.InlineKeyboardButton(font('➡️Next'), callback_data=f"helpcq_next#{user_id}#{page_num}", style=ButtonStyle.PRIMARY)]
     elif page_num == total_pages - 1:
-        return [ptypes.InlineKeyboardButton(font('⬅️𝐁ᴀᴄᴋ'), callback_data=f"helpcq_back#{user_id}#{page_num}", style=ButtonStyle.PRIMARY), ptypes.InlineKeyboardButton(font('❌𝐂ʟᴏsᴇ'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER)]
+        return [ptypes.InlineKeyboardButton(font('⬅️Back'), callback_data=f"helpcq_back#{user_id}#{page_num}", style=ButtonStyle.PRIMARY), ptypes.InlineKeyboardButton(font('❌Close'), callback_data=f"delete#{user_id}", style=ButtonStyle.DANGER)]
     else:
-        return [ptypes.InlineKeyboardButton(font('⬅️𝐁ᴀᴄᴋ'), callback_data=f"helpcq_back#{user_id}#{page_num}", style=ButtonStyle.PRIMARY), ptypes.InlineKeyboardButton(font('➡️𝐍ᴇxᴛ'), callback_data=f"helpcq_next#{user_id}#{page_num}", style=ButtonStyle.PRIMARY)]
+        return [ptypes.InlineKeyboardButton(font('⬅️Back'), callback_data=f"helpcq_back#{user_id}#{page_num}", style=ButtonStyle.PRIMARY), ptypes.InlineKeyboardButton(font('➡️Next'), callback_data=f"helpcq_next#{user_id}#{page_num}", style=ButtonStyle.PRIMARY)]
 
 @pbot.on_callback_query(pfilters.regex('^stream'))
 async def stream_callback(client, query):
@@ -232,11 +232,11 @@ async def module_help_callback(client, query):
         mention = f'<a href="tg://user?id={user.id}">{html.escape(user.first_name)}</a>'
         caption = (
             f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•\n"
-            f"<blockquote><b>𝐇‌ɪɪ  {mention}!\n\n"
-            f"𝐍‌єєᴅ ʜєʟᴘ σꝛ ᴡᴧηᴛ ᴛσ sυᴘᴘσꝛᴛ υs?\n\n"
-            f"- /support : ᴄσηηєᴄᴛ ᴡɪᴛʜ συꝛ sυᴘᴘσꝛᴛ.\n"
-            f"- /donate : ғσꝛ ɪηғσꝛᴍᴧᴛɪση ᴧʙσυᴛ ᴅσηᴧᴛɪσηs!\n"
-            f"- /privacy : ʟєᴧꝛη ʜσᴡ ᴡє ᴘꝛσᴛєᴄᴛ ʏσυꝛ ᴘꝛɪᴠᴧᴄʏ.\n"
+            f"<blockquote><b>Hii  {mention}!\n\n"
+            f"Need help or want to support us?\n\n"
+            f"- /support : connect with our support.\n"
+            f"- /donate : for information about donations!\n"
+            f"- /privacy : know how we protect your privacy.\n"
             f"- ɪη ᴧ ɢꝛσυᴘ: ɢєᴛ ʏσυꝛ ɢꝛσυᴘ sєᴛᴛɪηɢs.</b></blockquote>\n"
             f"•─ ⋅ ⋅ ⋅ ─────── ⋅ • ⋅ ─────── ⋅ ⋅ ⋅ ─•"
         )
@@ -316,12 +316,12 @@ async def back_to_start_callback(client, query):
     update_url = UPDATE_CHANNEL if UPDATE_CHANNEL.startswith("http") else f'https://t.me/{UPDATE_CHANNEL.lstrip("@")}'
     
     buttons = [
-        [ptypes.InlineKeyboardButton(font('＋ 𝐈‌ηᴛєɢꝛᴧᴛє 𝐈‌η 𝐘‌συꝛ 𝐂‌ʜᴧᴛ  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
-        [ptypes.InlineKeyboardButton(font('𝐇‌єʟᴘ 𝐀‌ηᴅ 𝐂‌σϻϻᴧηᴅs 🛠️'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)],
-        [ptypes.InlineKeyboardButton(font('❍ᴡηєꝛȺxɪσϻ'), user_id=config.AXIOM_UID, style=ButtonStyle.PRIMARY),
-         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐌‌υsɪᴄ ♫︎'), url=f'https://t.me/ScarletCloneBot?start=_tgr_Bi7pSmhjMTgy', style=ButtonStyle.SUCCESS)],
-         [ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐔‌ᴘᴅᴧᴛєs ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
-         ptypes.InlineKeyboardButton(font('Λxɪσϻ 𝐒‌υᴘᴘσꝛᴛ ☏'), url=support_url, style=ButtonStyle.SUCCESS)]
+        [ptypes.InlineKeyboardButton(font('＋ Integrate In Your Chat  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
+        [ptypes.InlineKeyboardButton(font('Help And Commands 🛠️'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)],
+        [ptypes.InlineKeyboardButton(font('OwnerAxiom'), user_id=config.AXIOM_UID, style=ButtonStyle.PRIMARY),
+         ptypes.InlineKeyboardButton(font('Axiom Music ♫︎'), url=f'https://t.me/ScarletCloneBot?start=_tgr_Bi7pSmhjMTgy', style=ButtonStyle.SUCCESS)],
+         [ptypes.InlineKeyboardButton(font('Axiom Updates ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
+         ptypes.InlineKeyboardButton(font('Axiom Support ☏'), url=support_url, style=ButtonStyle.SUCCESS)]
     ]
     caption = (
         f" Heya {mention}!\n\n"
