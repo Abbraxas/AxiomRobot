@@ -1,5 +1,5 @@
 class Fonts:
-    def typewriter(text):
+    def dullfont(text):
         style = {
             "a": "𝚊",
             "b": "𝚋",
@@ -383,7 +383,7 @@ class Fonts:
             text = text.replace(i, j)
         return text
 
-    def axiomfont(text):
+    def typewriter(text):
         style = {
             "a": "ᴧ",
             "b": "ʙ",
