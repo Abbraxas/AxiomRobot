@@ -1,2 +1,1 @@
-web: python -m AxiomX
-
+web: python app.py
