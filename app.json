@@ -2,7 +2,7 @@
   "name": "AxiomRobot",
   "description": "sᴏᴜʀᴄᴇ ᴄᴏᴅᴇ ᴜᴘʟᴏᴀᴅ ʙʏ :- ᴀʟᴏɴᴇ ᴄᴏᴅᴇʀ — Heroku app manifest for AxiomRobot",
   "repository": "https://github.com/Abbraxas/AxiomRobot",
-  "stack": "heroku-20",
+  "stack": "heroku-24",
   "buildpacks": [
     { "url": "heroku-community/apt" },
     { "url": "heroku/python" }
@@ -245,7 +245,7 @@
     {
       "process": "web",
       "quantity": 1,
-      "size": "free"
+      "size": "eco"
     }
   ],
   "scripts": {
