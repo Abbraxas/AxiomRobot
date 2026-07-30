@@ -4,6 +4,7 @@
   "repository": "https://github.com/Abbraxas/AxiomRobot",
   "stack": "heroku-20",
   "buildpacks": [
+    { "url": "heroku-community/apt" },
     { "url": "heroku/python" }
   ],
   "env": {
