@@ -319,7 +319,7 @@ async def back_to_start_callback(client, query):
         [ptypes.InlineKeyboardButton(font('＋ Integrate In Your Chat  ＋'), url=f'https://t.me/{bot_username}?startgroup=true', style=ButtonStyle.DANGER)],
         [ptypes.InlineKeyboardButton(font('Help And Commands 🛠️'), callback_data=f'help_{user_id}', style=ButtonStyle.DANGER)],
         [ptypes.InlineKeyboardButton(font('OwnerAxiom'), user_id=config.AXIOM_UID, style=ButtonStyle.PRIMARY),
-         ptypes.InlineKeyboardButton(font('Axiom Music ♫︎'), url=f'https://t.me/vcscCloneBot?start=_tgr_Bi7pSmhjMTgy', style=ButtonStyle.SUCCESS)],
+         ptypes.InlineKeyboardButton(font('Axiom Music ♫︎'), url=f'https://t.me/vcscCloneBot', style=ButtonStyle.SUCCESS)],
          [ptypes.InlineKeyboardButton(font('Axiom Updates ⎘'), url=update_url, style=ButtonStyle.SUCCESS),
          ptypes.InlineKeyboardButton(font('Axiom Support ☏'), url=support_url, style=ButtonStyle.SUCCESS)]
     ]
