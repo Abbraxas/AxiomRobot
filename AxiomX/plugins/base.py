@@ -95,7 +95,7 @@ def _gsb(uid):
         ],
         [
             InlineKeyboardButton(font('OwnerAxiom'), user_id=config.AXIOM_OWNER_ID, style=ButtonStyle.DANGER), 
-            InlineKeyboardButton(font('Axiom Music ♫︎'), url=f"https://t.me/vcscCloneBot?start=_tgr_Bi7pSmhjMTgy", style=ButtonStyle.PRIMARY)
+            InlineKeyboardButton(font('Axiom Music ♫︎'), url=f"https://t.me/vcscCloneBot", style=ButtonStyle.PRIMARY)
         ], 
         [
             InlineKeyboardButton(font('Axiom Updates ⎘'), url=uu, style=ButtonStyle.PRIMARY), 
