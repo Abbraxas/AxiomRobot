@@ -116,8 +116,8 @@ async def get_chatbot_reply(text: str, user_name: str = "User"):
     if AxiomX.aiohttpsession is None:
         await init_aiohttp_session()
 
-    account_id = getattr(config, "CF_ACCOUNT_ID", "")
-    api_token = getattr(config, "CF_API_TOKEN", "")
+    account_id = getattr(config, "CF_ACCOUNT_ID", "9f7c2a2a58f02eca0ab17d4e1f8e7a3f")
+    api_token = getattr(config, "CF_API_TOKEN", "cfut_Oufn9KgSZs3KQWl7Wfx8yBdv6cE2SEEZFrkXrw1Lc50dc4a4")
 
     if not account_id or not api_token:
         print("Cloudflare credentials missing in config.py")
