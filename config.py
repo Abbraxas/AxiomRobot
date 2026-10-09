@@ -43,13 +43,13 @@ MUSIC_UID = int(getenv("MUSIC_UID", "0"))
 # Chat id of a group for logging bot's activities
 LOG_GROUP_ID = int(getenv("LOG_GROUP_ID", "0"))
 
-SUPPORT_GROUP = getenv("SUPPORT_GROUP", "https://t.me/Axlomm")
+SUPPORT_GROUP = getenv("SUPPORT_GROUP", "https://t.me/AxiomChatX")
 
 START_IMG_URL = getenv("START_IMG_URL", "https://litter.catbox.moe/jkgyfc.jpg")
 
 
-SUPPORT_CHAT = getenv('SUPPORT_CHAT', 'Axlomm')
-UPDATE_CHANNEL = getenv('UPDATE_CHANNEL', 'AxiomBots')
+SUPPORT_CHAT = getenv('SUPPORT_CHAT', 'AxiomChatX')
+UPDATE_CHANNEL = getenv('UPDATE_CHANNEL', 'AxiomBotz')
 
 _logs_channel = getenv('LOGS_CHANNEL') or getenv('LOG_GROUP_ID') or getenv('LOGGER_ID')
 if _logs_channel:
@@ -61,7 +61,7 @@ else:
     LOGS_CHANNEL = None
 
 LOGGER_ID = int(getenv('LOGGER_ID', '0'))
-BOT_USERNAME = getenv('BOT_USERNAME', '@AxiomSecuredBot')
+BOT_USERNAME = getenv('BOT_USERNAME', '@gcopbot')
 BOT_NAME = getenv('BOT_NAME', '˹𝐀‌xɪσᴍ 𝐌‌ᴧηᴧɢєꝛ˼™ ')
 IS_WEB_SUP = getenv('IS_WEB_SUP', 'True').lower() == 'true'
 
@@ -107,8 +107,8 @@ WEB_SLEEP = int(getenv('WEB_SLEEP', '240'))
 
 # pagination & stuffs
 AUTO_DEL = int(getenv('AUTO_DEL', '10'))
-BTN_COLUMNS = int(getenv('BTN_COLUMNS', '3'))
-BTN_ROWS = int(getenv('BTN_ROWS', '3'))
+BTN_COLUMNS = int(getenv('BTN_COLUMNS', '2'))
+BTN_ROWS = int(getenv('BTN_ROWS', '4'))
 
 
 # some media source
